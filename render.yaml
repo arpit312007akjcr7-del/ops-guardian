@@ -1,0 +1,57 @@
+services:
+  - type: web
+    name: opsguardian-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10" 
+      - key: APP_ENV
+        value: "production"
+      - key: PORT
+        value: "10000"
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_GENAI_USE_VERTEXAI
+        value: "FALSE"
+      - key: GEMINI_MODEL
+        value: "gemini-2.5-flash"
+      - key: GEMINI_MODEL_REVIEWER
+        value: "gemini-2.5-flash"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        value: "HS256"
+      - key: JWT_EXPIRES_MINUTES
+        value: "60"
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_DEMO_REPO
+        value: "owner/opsguardian-demo-shop"
+      - key: EXCHANGE_API_URL
+        value: "https://api.frankfurter.app"
+      - key: BASE_CURRENCY
+        value: "USD"
+      - key: MAX_AGENT_ITERATIONS
+        value: "15"
+      - key: MAX_TOOL_CALLS_PER_RUN
+        value: "25"
+      - key: REVIEW_LOOP_MAX
+        value: "3"
+      - key: LOW_RISK_MAX
+        value: "1000"
+      - key: MEDIUM_RISK_MAX
+        value: "10000"
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.7"
+      - key: DUPLICATE_WINDOW_DAYS
+        value: "30"
