@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import axios from "axios";
 import "./style.css";
+import Landing, { Brand, NewUser } from "./Landing";
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 const pretty = (x) => JSON.stringify(x, null, 2);
 function App() {
@@ -36,7 +37,7 @@ function App() {
       ? { "/approvals/pending": "Approvals" }
       : {}),
     ...(user?.role === "admin"
-      ? { "/audit": "Audit log", "/policy": "Policy" }
+      ? { "/audit": "Audit log", "/policy": "Policy", "/accounts": "Accounts" }
       : {}),
   };
   async function task(fn) {
@@ -52,6 +53,7 @@ function App() {
     }
   }
   async function load() {
+    if (path === "/accounts") return;
     let x = (
       await api.get(
         path === "/"
@@ -123,38 +125,19 @@ function App() {
   );
   if (!user)
     return (
-      <main style={{ maxWidth: 490, marginTop: "9vh" }}>
-        <h1>◈ OpsGuardian</h1>
-        <section>
-          <b>Sign in to your workspace</b>
-          <p>Simulated operations · Private demo</p>
-          <form
-            onSubmit={form(async (v) => {
-              api.defaults.headers.common.Authorization =
-                "Bearer " +
-                (await api.post("/auth/login", v)).data.access_token;
-              U((await api.get("/auth/me")).data);
-              nav("/");
-            })}
-          >
-            <label>
-              Email
-              <input name="email" type="email" required />
-            </label>
-            <label>
-              Password
-              <input name="password" type="password" required />
-            </label>
-            <button>Sign in →</button>
-          </form>
-          {notice}
-        </section>
-      </main>
+      <Landing
+        api={api}
+        enter={(auth, user) => {
+          api.defaults.headers.common.Authorization = auth;
+          U(user);
+          nav("/");
+        }}
+      />
     );
   return (
     <>
       <nav>
-        <strong>◈ OpsGuardian</strong>
+        <Brand />
         {Object.entries(pages).map(([k, v]) => (
           <Link key={k} to={k}>
             {v}
@@ -175,6 +158,21 @@ function App() {
         </small>
         <h1>{pages[path] || "Run #" + data?.id}</h1>
         {notice}
+        {path === "/accounts" && user.role === "admin" && (
+          <section style={{ maxWidth: 480 }}>
+            <h2>New workspace account</h2>
+            <NewUser
+              busy={busy}
+              create={(v) =>
+                task(async () => {
+                  await api.post("/auth/register", v);
+                  alert("Account created. Sign out to use the new login.");
+                  nav("/");
+                })
+              }
+            />
+          </section>
+        )}
         {data && (
           <>
             {path === "/" && data.runs && (
@@ -195,10 +193,10 @@ function App() {
                   <b>Step risk · latest 20 runs</b>
                   <ResponsiveContainer width="100%" height={170}>
                     <BarChart data={data.chart}>
-                      <XAxis dataKey="name" />
-                      <YAxis allowDecimals={false} />
+                      <XAxis dataKey="name" stroke="#bdb4cd" />
+                      <YAxis stroke="#bdb4cd" allowDecimals={false} />
                       <Tooltip />
-                      <Bar dataKey="steps" fill="#0a8475" radius={5} />
+                      <Bar dataKey="steps" fill="#a363ff" radius={5} />
                     </BarChart>
                   </ResponsiveContainer>
                 </section>
