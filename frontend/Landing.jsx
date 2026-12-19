@@ -1,3 +1,4 @@
+import { profiles, demoPass } from "./demo";
 import access from "./access.html?raw";
 import {
   LayoutDashboard,
@@ -175,13 +176,13 @@ export function NewUser({ create, busy }) {
   );
 }
 
-export default function Landing({ api, enter }) {
+export default function Landing({ api, enter, explore }) {
   const frame = useRef(),
     information = useRef();
   const [view, setView] = useState("");
   useEffect(() => {
     function launch(action, email = "") {
-      if (["preview", "features", "faq"].includes(action)) {
+      if (["preview", "features", "faq", "demo"].includes(action)) {
         setView(action);
         information.current.showModal();
       } else if (["login", "verify"].includes(action)) {
@@ -226,6 +227,16 @@ export default function Landing({ api, enter }) {
         set("ready");
         return;
       }
+      const address = v.email.trim().toLowerCase();
+      if (address.endsWith("@demo.invalid")) {
+        if (mode === "verify")
+          throw Error("Demo profiles cannot create workspace accounts.");
+        const profile = profiles.find((p) => p.email === address);
+        if (!profile || v.password !== demoPass)
+          throw Error("Check the demo email and password or select Try demo.");
+        explore(profile);
+        return;
+      }
       const auth =
         "Bearer " + (await api.post("/auth/login", v)).data.access_token;
       const user = (
@@ -258,14 +269,16 @@ export default function Landing({ api, enter }) {
         srcDoc={access}
       />
       <dialog
-        className="information"
+        className={view === "demo" ? "demoPicker" : "information"}
         ref={information}
         aria-label={
-          view === "faq"
-            ? "Frequently asked questions"
-            : view === "features"
-              ? "Features"
-              : "Dashboard preview"
+          view === "demo"
+            ? "Try a demo role"
+            : view === "faq"
+              ? "Frequently asked questions"
+              : view === "features"
+                ? "Features"
+                : "Dashboard preview"
         }
       >
         <button
@@ -275,6 +288,34 @@ export default function Landing({ api, enter }) {
         >
           ×
         </button>
+        {view === "demo" && (
+          <>
+            <Brand />
+            <h2>Choose a demo role</h2>
+            <p>
+              Explore sample runs in this tab. Switch roles as you go.
+              Refreshing or leaving the demo resets your changes.
+            </p>
+            {profiles.map((p, i) => (
+              <button
+                key={p.id}
+                className="bare demoChoice"
+                onClick={() => explore(p)}
+              >
+                <b>{p.name.slice(5)} ↗</b>
+                <small>
+                  {
+                    [
+                      "Start a payment or investigate an incident.",
+                      "Review payments above the automatic limit.",
+                      "Review flagged vendors and inspect the audit log.",
+                    ][i]
+                  }
+                </small>
+              </button>
+            ))}
+          </>
+        )}
         {view === "preview" && <Preview />}
         {view === "features" && (
           <div id="features">
@@ -306,6 +347,47 @@ export default function Landing({ api, enter }) {
         {view === "faq" && (
           <div id="faq">
             <h2>Frequently asked questions</h2>
+            <details>
+              <summary>Can I try OpsGuardian without an account?</summary>Yes.
+              Select Try demo under Explore and choose a role. The demo uses
+              fictional records in your browser and never connects to the shared
+              workspace.
+            </details>
+            <details>
+              <summary>How can I test an approval?</summary>As Requester, open
+              Finance desk and select INV-1043 for ₹1,50,000. Select Preview
+              plan, then Save and start. Switch the demo role to Approver to
+              review the request.
+            </details>
+            <details>
+              <summary>Why would a ₹30,000 payment need an admin?</summary>In
+              the demo, invoice INV-1056 belongs to a flagged vendor. Vendor
+              risk overrides the ₹85,000 automatic limit. Switch to Admin to
+              review the reason.
+            </details>
+            <details>
+              <summary>What happens in the Incident desk?</summary>Try payment
+              ID 2 to investigate a duplicate payout. The demo shows sample
+              service logs and pauses for admin review before simulating a
+              rollback or voiding the payment.
+            </details>
+            <details>
+              <summary>Where can I see who approved a request?</summary>Switch
+              to Admin, open Audit log and filter by approve or reject. Expand
+              the decision to see the role and comment. Chain verification and
+              export are available in the signed-in workspace.
+            </details>
+            <details>
+              <summary>How do I reset the demo?</summary>Refresh the page or
+              select Exit demo. Switching roles keeps your changes in this tab.
+              Other visitors cannot see them.
+            </details>
+            <details>
+              <summary>Can a demo admin create accounts?</summary>No. Demo roles
+              can only use sample records. Account creation, policy changes and
+              uploads require a workspace login with the appropriate
+              permissions.
+            </details>
             <details>
               <summary>How do I use my own email?</summary>Choose Create account
               below Sign in. A workspace admin verifies access first. You can
@@ -412,6 +494,19 @@ export default function Landing({ api, enter }) {
           <p role="alert" className="error">
             {error}
           </p>
+        )}
+        {mode === "login" && (
+          <button
+            className="switch"
+            disabled={busy}
+            onClick={() => {
+              modal.current.close();
+              setView("demo");
+              information.current.showModal();
+            }}
+          >
+            Try demo without signing in
+          </button>
         )}
         <button
           disabled={busy}

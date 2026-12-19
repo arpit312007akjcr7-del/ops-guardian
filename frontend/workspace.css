@@ -996,3 +996,80 @@ body {
     padding: 46px 14px 16px;
   }
 }
+
+.demoBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid #ff947344;
+  background: linear-gradient(110deg, #261511, #120e0d);
+  border-radius: 14px;
+  padding: 13px 17px;
+  margin: 0 0 22px;
+}
+.demoBar > div {
+  margin-right: auto;
+}
+.demoBar small,
+#home .demoChoice small {
+  display: block;
+  font-size: 13px;
+  color: #c9bdb8;
+}
+.demoBar label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+}
+.demoBar select,
+.demoBar button {
+  margin: 0;
+  width: auto;
+  background: #100e0d;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: none;
+}
+.demoBar button:hover {
+  border-color: #ff9078;
+}
+#home .demoChoice {
+  display: block;
+  text-align: left;
+  color: #ff9b86;
+  background: #1b1919;
+  border: 1px solid #ffffff25;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border-radius: 14px;
+  box-shadow: none;
+}
+#home .demoChoice:hover {
+  border-color: #ff9078;
+}
+#home .demoChoice small {
+  font-weight: 400;
+  margin-top: 4px;
+}
+#home .demoPicker {
+  width: min(460px, 94vw);
+}
+#home #faq summary {
+  cursor: pointer;
+}
+@media (max-width: 540px) {
+  .demoBar {
+    gap: 9px;
+    padding: 12px;
+  }
+  .demoBar label {
+    font-size: 0;
+    gap: 0;
+  }
+  .demoBar select {
+    font-size: 14px;
+  }
+}

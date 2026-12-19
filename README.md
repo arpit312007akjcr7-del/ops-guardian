@@ -1,5 +1,23 @@
 # OpsGuardian | Full-stack demo
 
+## Try OpsGuardian
+
+[Choose a demo role](https://opsguardian-hazel.vercel.app/#demo) or use [Sign in](https://opsguardian-hazel.vercel.app/#login) with a public demo profile.
+
+| Role | Email | Demo password |
+| --- | --- | --- |
+| Requester | `requester@demo.invalid` | `Explore-Ops-2026!` |
+| Approver | `approver@demo.invalid` | `Explore-Ops-2026!` |
+| Admin | `admin@demo.invalid` | `Explore-Ops-2026!` |
+
+**Create a personal account.** Select **Create account** on the home page. A workspace administrator must enter their own credentials and select **Verify admin**. After verification, enter your name, email and a unique password of at least 12 characters, choose the agreed access level and select **Create account**. Sign in with your new email and password. Public demo profiles cannot verify or create accounts.
+
+**Try an approval.** As Requester, open Finance desk, select INV-1043 and choose **Preview plan** → **Save and start**. Switch the demo role to Approver in the same tab to review it. Switch to Admin to inspect the audit log or review the flagged INV-1056 sample.
+
+The demo runs in memory in your browser. Each run uses independent sample data. Refreshing or exiting resets the session. The shared workspace, real accounts, uploads, policy controls and audit verification are separate. [Read the FAQ](https://opsguardian-hazel.vercel.app/#faq).
+
+## Local installation
+
 Start the backend below, then launch the frontend in a second terminal. Leave the optional API keys blank for fixture mode.
 
 ## Start on Windows
@@ -38,14 +56,6 @@ On macOS or Linux use python3.12 for the first command and .venv/bin/python for 
 - The migration runner checks file hashes. Add new migrations instead of editing applied SQL. A database connection failure or missing users table returns HTTP 503 from /health.
 - No hosted services are provisioned. The virtual environment is machine-specific and recreated with the commands above.
 
-## Private demo accounts
-
-| Role | Email | Password |
-| --- | --- | --- |
-| requester | requester@example.com | Demo-requester-2026! |
-| approver | approver@example.com | Demo-approver-2026! |
-| admin | admin@example.com | Demo-admin-2026! |
-
 ## Start the frontend
 
 Open a second PowerShell window in frontend. Install Node.js 22.12 or newer first. Run each command separately.
@@ -56,7 +66,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:5173 and use the requester login above. Use a separate private window for admin approval. Keep both terminals open. The UI keeps its token in memory so refresh requires login. Use npm.cmd run build to generate dist.
+Open http://localhost:5173 and use the private local requester credentials defined in the [seed script](backend/seed/__main__.py). Use a separate private window for admin approval. Keep both terminals open. The UI keeps its token in memory so refresh requires login. Use npm.cmd run build to generate dist.
 
 ## Architecture
 

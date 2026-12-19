@@ -1,3 +1,4 @@
+import { createDemo, profiles } from "./demo";
 import { Fields, AuditDetails, label } from "./Details";
 import RunDetail, { Review } from "./RunDetail";
 import React, { useEffect, useState } from "react";
@@ -13,7 +14,7 @@ import "./style.css";
 import { Workspace, Dashboard } from "./Workspace";
 import "./run.css";
 import Landing, { NewUser } from "./Landing";
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
+const live = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 const pretty = (x) => JSON.stringify(x, null, 2);
 function money(value, currency = "INR") {
   return new Intl.NumberFormat("en-IN", {
@@ -59,6 +60,9 @@ function App() {
     [draft, F] = useState(""),
     [filter, Q] = useState(""),
     [busy, B] = useState(false);
+  const [sandbox, setSandbox] = useState(null);
+  const demo = Boolean(user?.demo);
+  const api = demo ? sandbox(user) : live;
   const nav = useNavigate(),
     path = useLocation().pathname,
     run = path.startsWith("/runs/");
@@ -73,6 +77,23 @@ function App() {
       ? { "/audit": "Audit log", "/policy": "Policy", "/accounts": "Accounts" }
       : {}),
   };
+  if (demo) {
+    delete pages["/accounts"];
+    delete pages["/policy"];
+  }
+  function switchRole(next) {
+    D(null);
+    E("");
+    F("");
+    U(next);
+    nav(next.role !== "requester" && user ? "/approvals/pending" : "/");
+  }
+  function exitDemo() {
+    D(null);
+    setSandbox(null);
+    U(null);
+    nav("/");
+  }
   async function task(fn) {
     E("");
     B(true);
@@ -128,7 +149,7 @@ function App() {
     if (user) task(load);
   }, [path, user]);
   useEffect(() => {
-    if (!run || data?.status !== "running") return;
+    if (demo || !run || data?.status !== "running") return;
     const c = new AbortController();
     task(async () => {
       let res = await fetch(api.defaults.baseURL + path + "/stream", {
@@ -166,9 +187,13 @@ function App() {
   if (!user)
     return (
       <Landing
-        api={api}
+        api={live}
+        explore={(profile) => {
+          setSandbox(() => createDemo());
+          switchRole(profile);
+        }}
         enter={(auth, user) => {
-          api.defaults.headers.common.Authorization = auth;
+          live.defaults.headers.common.Authorization = auth;
           U(user);
           nav("/");
         }}
@@ -180,14 +205,42 @@ function App() {
       user={user}
       path={path}
       logout={() => {
-        delete api.defaults.headers.common.Authorization;
+        if (demo) return exitDemo();
+        delete live.defaults.headers.common.Authorization;
         U(null);
       }}
       refresh={() => task(load)}
       busy={busy}
     >
+      {demo && (
+        <div className="demoBar">
+          <div>
+            <b>Practice workspace</b>
+            <small>Sample data only. Refresh or exit to reset.</small>
+          </div>
+          <label>
+            Demo role
+            <select
+              disabled={busy}
+              value={user.role}
+              onChange={(e) =>
+                switchRole(profiles.find((p) => p.role === e.target.value))
+              }
+            >
+              {profiles.map((p) => (
+                <option key={p.id} value={p.role}>
+                  {p.name.slice(5)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button disabled={busy} onClick={exitDemo}>
+            Exit demo
+          </button>
+        </div>
+      )}
       {notice}
-      {path === "/accounts" && user.role === "admin" && (
+      {!demo && path === "/accounts" && user.role === "admin" && (
         <section style={{ maxWidth: 480 }}>
           <h2>New workspace account</h2>
           <NewUser
@@ -210,37 +263,46 @@ function App() {
               {path === "/finance" && (
                 <>
                   <h2>Invoices · INR (₹)</h2>
-                  <p>
-                    Foreign invoices are converted to rupees before payment.
-                  </p>
-                  <br />
-                  <b>Extract invoice with Gemini</b>
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,application/pdf"
-                    onChange={(e) => {
-                      let f = new FormData();
-                      f.append("file", e.target.files[0]);
-                      task(async () =>
-                        F((await api.post("/invoices/upload", f)).data),
-                      );
-                    }}
-                  />
-                  {Array.isArray(draft?.items) && (
+                  {demo ? (
+                    <p>
+                      Choose a sample invoice to try the approval rules. Each
+                      run is independent.
+                    </p>
+                  ) : (
                     <>
-                      <b>What I understood · correct before saving</b>
-                      <Fields data={draft} change={F} invoice />
-                      <button
-                        onClick={() =>
-                          task(async () => {
-                            await api.post("/invoices", draft);
-                            F("");
-                            await load();
-                          })
-                        }
-                      >
-                        Save invoice
-                      </button>
+                      <p>
+                        Foreign invoices are converted to rupees before payment.
+                      </p>
+                      <br />
+                      <b>Extract invoice with Gemini</b>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,application/pdf"
+                        onChange={(e) => {
+                          let f = new FormData();
+                          f.append("file", e.target.files[0]);
+                          task(async () =>
+                            F((await api.post("/invoices/upload", f)).data),
+                          );
+                        }}
+                      />
+                      {Array.isArray(draft?.items) && (
+                        <>
+                          <b>What I understood · correct before saving</b>
+                          <Fields data={draft} change={F} invoice />
+                          <button
+                            onClick={() =>
+                              task(async () => {
+                                await api.post("/invoices", draft);
+                                F("");
+                                await load();
+                              })
+                            }
+                          >
+                            Save invoice
+                          </button>
+                        </>
+                      )}
                     </>
                   )}
                 </>
@@ -265,7 +327,9 @@ function App() {
                   defaultValue={
                     path === "/incident"
                       ? "Duplicate vendor payouts detected"
-                      : ""
+                      : demo
+                        ? "Review and schedule the selected invoice"
+                        : ""
                   }
                 />
                 {path === "/finance" ? (
@@ -280,7 +344,12 @@ function App() {
                 ) : (
                   <label>
                     Suspected duplicate payment ID
-                    <input type="number" name="payment" defaultValue={2} />
+                    <input
+                      type="number"
+                      name="payment"
+                      readOnly={demo}
+                      defaultValue={2}
+                    />
                   </label>
                 )}
                 <button>Preview plan →</button>
@@ -293,9 +362,10 @@ function App() {
               refresh={() => task(load)}
               start={() =>
                 task(async () => {
-                  await api.patch(path + "/plan", {
-                    actions: draft,
-                  });
+                  if (!demo)
+                    await api.patch(path + "/plan", {
+                      actions: draft,
+                    });
                   await api.post(path + "/start");
                   await load();
                 })
@@ -307,6 +377,7 @@ function App() {
             data.map((x) => (
               <Review
                 key={x.id}
+                demo={demo}
                 x={x}
                 Amounts={Amounts}
                 form={form(async (v) => {
@@ -318,7 +389,7 @@ function App() {
                 })}
               />
             ))}
-          {path === "/policy" && (
+          {!demo && path === "/policy" && (
             <section>
               <h2>Approval limits · INR (₹)</h2>
               <p>
@@ -348,33 +419,37 @@ function App() {
           )}
           {path === "/audit" && Array.isArray(data) && (
             <>
-              <button
-                onClick={() =>
-                  task(async () =>
-                    alert(
-                      (await api.get("/audit/verify")).data.valid
-                        ? "Chain verified"
-                        : "Mismatch",
-                    ),
-                  )
-                }
-              >
-                Verify chain
-              </button>
-              <button
-                onClick={() =>
-                  task(async () => {
-                    let a = document.createElement("a");
-                    a.href = URL.createObjectURL(
-                      new Blob([(await api.get("/audit/export")).data]),
-                    );
-                    a.download = "audit.csv";
-                    a.click();
-                  })
-                }
-              >
-                Export CSV
-              </button>
+              {!demo && (
+                <>
+                  <button
+                    onClick={() =>
+                      task(async () =>
+                        alert(
+                          (await api.get("/audit/verify")).data.valid
+                            ? "Chain verified"
+                            : "Mismatch",
+                        ),
+                      )
+                    }
+                  >
+                    Verify chain
+                  </button>
+                  <button
+                    onClick={() =>
+                      task(async () => {
+                        let a = document.createElement("a");
+                        a.href = URL.createObjectURL(
+                          new Blob([(await api.get("/audit/export")).data]),
+                        );
+                        a.download = "audit.csv";
+                        a.click();
+                      })
+                    }
+                  >
+                    Export CSV
+                  </button>
+                </>
+              )}
               <input
                 placeholder="Filter events"
                 onChange={(e) => Q(e.target.value)}
@@ -394,7 +469,11 @@ function App() {
             </>
           )}
           {Array.isArray(data) && !data.length && (
-            <section>No records yet.</section>
+            <section>
+              {demo && path === "/approvals/pending"
+                ? "No requests awaiting your review. Switch to Requester to start another run."
+                : "No records yet."}
+            </section>
           )}
         </>
       )}

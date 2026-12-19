@@ -69,7 +69,7 @@ function Badge({ status }) {
     </span>
   );
 }
-function Step({ s, post, undoable, invoice, Amounts }) {
+function Step({ s, post, undoable, invoice, Amounts, demo }) {
   const Icon = tools[s.tool_name]?.[1] || Layers;
   const State =
     {
@@ -120,7 +120,7 @@ function Step({ s, post, undoable, invoice, Amounts }) {
             risk={s.risk_level}
             Amounts={Amounts}
           />
-          {s.status === "done" && reversible && (
+          {s.status === "done" && reversible && !demo && (
             <small>Reversible with approval</small>
           )}
         </div>
@@ -239,7 +239,7 @@ export default function RunDetail({
                   <small>Target #{a.target}</small>
                 </div>
               ))}
-              {owner && (
+              {owner && !user.demo && (
                 <details className="editPlan">
                   <summary>Edit steps</summary>
                   <PlanEditor plan={plan} change={F} kind={kind} />
@@ -253,7 +253,8 @@ export default function RunDetail({
                 s={s}
                 invoice={invoice}
                 post={post}
-                undoable={owner && !active}
+                demo={user.demo}
+                undoable={!user.demo && owner && !active}
                 Amounts={Amounts}
               />
             ))
@@ -389,7 +390,7 @@ export default function RunDetail({
   );
 }
 
-export function Review({ x, form, Amounts }) {
+export function Review({ x, form, Amounts, demo }) {
   const [edited, setEdited] = useState(() => read(x.tool_input_json));
   const [decision, set] = useState("approve");
   return (
@@ -417,7 +418,7 @@ export function Review({ x, form, Amounts }) {
             onChange={(e) => set(e.target.value)}
           >
             <option value="approve">Approve</option>
-            <option value="edit">Edit and approve</option>
+            {!demo && <option value="edit">Edit and approve</option>}
             <option value="reject">Reject</option>
           </select>
         </label>
