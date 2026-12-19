@@ -114,15 +114,11 @@ section:after{padding:1px;border-radius:inherit;background:linear-gradient(115de
 h1,p{margin:0}
 h1{font-size:clamp(29px,34 * var(--u),58px);letter-spacing:-.047em;font-weight:600;line-height:1.17;animation:rise .65s .12s both}
 .copy{animation:fade .55s .32s both;margin:14px auto 0;font-size:clamp(15px,17 * var(--u),26px);letter-spacing:-.019em;color:#fffc;line-height:1.48}
-form{display:flex;align-items:center;padding:5px;border-radius:100px;background:black;border:1px solid #ffffff26;margin:clamp(22px,28 * var(--u),44px) auto 0;width:clamp(430px,460 * var(--u),700px);animation:expand .65s .44s both;transition:border-color .2s}
-form:hover,form:focus-within{border-color:#ff9a89cc}
-input,button{color:inherit;background:none;font:inherit;letter-spacing:-.02em;border:0;padding:0}
-input{min-width:0;flex:1;padding:0 16px;font-size:clamp(14px,15 * var(--u),22px);outline:none}
-input::placeholder{color:#808081;opacity:1}
+button{color:inherit;background:none;font:inherit;letter-spacing:-.02em;border:0;padding:0}
 button{cursor:pointer}
 button:focus-visible{outline:2px solid #ff9987;outline-offset:4px}
-form button{font-size:clamp(14px,15 * var(--u),22px);font-weight:600;padding:0 clamp(20px,24 * var(--u),36px);min-height:clamp(44px,46 * var(--u),68px);color:#250b08;background:linear-gradient(#ff8a73,#f0605a);border-radius:99px;box-shadow:inset 0 2px 3px #ffffff57,0 0 10px #ed49372b;transition:translate .2s,box-shadow .2s;animation:pop .48s .82s both}
-form button:hover{translate:0 -1px;box-shadow:inset 0 2px 3px #fff7,0 0 25px #fa605766}
+.start{display:block;margin:clamp(22px,28 * var(--u),44px) auto 0;font-size:clamp(14px,15 * var(--u),22px);font-weight:600;padding:0 clamp(20px,24 * var(--u),36px);min-height:clamp(44px,46 * var(--u),68px);color:#250b08;background:linear-gradient(#ff8a73,#f0605a);border-radius:99px;box-shadow:inset 0 2px 3px #ffffff57,0 0 10px #ed49372b;transition:translate .2s,box-shadow .2s;animation:pop .48s .82s both}
+.start:hover{translate:0 -1px;box-shadow:inset 0 2px 3px #fff7,0 0 25px #fa605766}
 footer{display:flex;flex:1;flex-direction:column;font-size:clamp(14px,16 * var(--u),24px);letter-spacing:-.018em;color:#b3b3b7}
 .columns,.legal{display:flex;justify-content:space-between;gap:24px}
 .columns{flex:1;align-items:flex-start;padding:clamp(44px,10dvh,130px) 0}
@@ -139,12 +135,11 @@ footer button:hover{color:white;text-decoration:underline;text-underline-offset:
 @keyframes draw{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 @keyframes fade{from{opacity:0}}
-@keyframes expand{from{clip-path:inset(0 50% round 100px)}to{clip-path:inset(0 round 100px)}}
 @keyframes pop{from{opacity:0;transform:scale(.72)}70%{transform:scale(1.04)}}
 @media(max-width:1000px){
 main{--u:calc(100cqw / 768);--v:min(100cqw / 768,100dvh / 700);padding:24px}
 section{min-height:max(300px,310 * var(--v))}
-h1{font-size:32px}.copy{font-size:16px}form{width:450px}form button,input,footer{font-size:15px}
+h1{font-size:32px}.copy{font-size:16px}.start,footer{font-size:15px}
 .columns{flex-direction:column;justify-content:center;padding:36px 0;gap:22px}
 .identity{width:min(550px,100%)}.identity p{margin-top:12px}.logo{font-size:25px}
 nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}h2{margin:0;font-size:16px}
@@ -156,8 +151,7 @@ main{--u:calc(100cqw / 390);--v:min(100cqw / 390,100dvh / 655);padding:14px}
 section{min-height:max(270px,294 * var(--v));border-radius:16px;padding:26px 12px;background-position:74% bottom}
 video{object-position:74% bottom}section:before{background:#0004}
 section>div{width:100%;min-width:0}h1{font-size:clamp(22px,6.4vw,30px)}.copy{font-size:14px;max-width:300px;text-wrap:balance}.copy br{display:none}
-form{width:100%;max-width:420px;margin-top:22px;padding:4px}input{font-size:16px;padding:0 9px}input::placeholder{font-size:13px}
-form button{padding:0 15px;min-height:42px;font-size:13px}
+.start{padding:0 26px;min-height:46px;font-size:14px}
 .columns{padding:30px 4px;gap:23px}footer{font-size:14px}.identity p{line-height:1.56}.logo{font-size:22px}
 nav{gap:8px 18px}h2{width:100%;font-size:15px}
 .legal{align-items:flex-start;flex-direction:column-reverse;gap:14px;padding:20px 4px 7px}.legal span{font-size:12px}
@@ -171,7 +165,7 @@ nav{gap:8px 18px}h2{width:100%;font-size:15px}
 <div>
 <h1 id="headline">Sign in to OpsGuardian</h1>
 <p class="copy">Review invoices, investigate incidents and approve <br>high-risk actions in one shared workspace.</p>
-<form><input aria-label="Email address" type="email" autocomplete="username" placeholder="Enter your email address" maxlength="254"><button type="submit">Get started</button></form>
+<button type="button" class="start" data-open="login">Get started</button>
 </div>
 </section>
 <footer>
@@ -195,10 +189,8 @@ function motion(){
 }
 motion();reduced.addEventListener("change",motion)
 function launch(action){
- const email=document.querySelector("input").value.trim()
  if(window===parent){location.href="https://opsguardian-hazel.vercel.app/#"+action;return}
- parent.postMessage({action,email},window.origin)
+ parent.postMessage({action,email:""},window.origin)
 }
-document.querySelector("form").onsubmit=e=>{e.preventDefault();launch("login")}
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>launch(b.dataset.open))
 </script></body></html>
