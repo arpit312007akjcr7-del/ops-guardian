@@ -1,3 +1,4 @@
+import access from "./access.html?raw";
 import {
   LayoutDashboard,
   Wallet,
@@ -18,90 +19,13 @@ export function Brand() {
         aria-hidden="true"
       >
         <path
-          fill="#b372ff"
+          fill="#ff8a73"
           d="M15 1 29 6 27 17 21 12 22 10 15 8 8 10 7 18 15 26 21 20 14 20 17 15 28 15 27 22 15 33 2 21 1 6Z"
         />
-        <path fill="#7a22ff" d="M1 6 8 10 7 18 15 26 15 33 2 21Z" />
+        <path fill="#f0605a" d="M1 6 8 10 7 18 15 26 15 33 2 21Z" />
       </svg>
       OpsGuardian
     </strong>
-  );
-}
-
-function Sky() {
-  const [show, enable] = useState(false),
-    [playing, ready] = useState(false);
-  useEffect(() => {
-    const media = matchMedia(
-      "(min-width:900px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)",
-    );
-    const sync = () => {
-      enable(media.matches);
-      ready(false);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-  const stars = useRef();
-  useEffect(() => {
-    const canvas = stars.current;
-    function draw() {
-      let w = (canvas.width = canvas.clientWidth * 2),
-        h = (canvas.height = canvas.clientHeight * 2),
-        c = canvas.getContext("2d"),
-        seed = 79;
-      const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      for (let n = 0; n < 5200; n++) {
-        let x = rand() - 0.5,
-          y = 0.41 - x * x * 3.15 + (rand() - 0.37) * rand() * 0.29;
-        if (n % 6 === 0) y = rand();
-        c.fillStyle = "rgba(202,147,255," + rand() * 0.73 + ")";
-        let size = rand() * 2.6;
-        c.fillRect((x + 0.5) * w, y * h, size, size);
-      }
-    }
-    draw();
-    window.addEventListener("resize", draw);
-    return () => window.removeEventListener("resize", draw);
-  }, []);
-  return (
-    <div className={playing ? "sky playing" : "sky"} aria-hidden="true">
-      {show && (
-        <video
-          muted
-          loop
-          autoPlay
-          playsInline
-          disablePictureInPicture
-          onPlaying={() => ready(true)}
-          onError={() => ready(false)}
-          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e859f229-8ebd-43fb-a5a0-58006ba75327.mp4"
-        />
-      )}
-      <canvas ref={stars} />
-      <svg viewBox="0 0 1440 500" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="arc">
-            <stop stopColor="#6100fa" stopOpacity="0" />
-            <stop offset=".26" stopColor="#a13bff" />
-            <stop offset=".5" stopColor="white" />
-            <stop offset=".74" stopColor="#a13bff" />
-            <stop offset="1" stopColor="#6100fa" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#arc)">
-          {[76, 32, 14, 6, 3].map((width, i) => (
-            <path
-              key={width}
-              d="M125 -65 Q720 467 1315 -65"
-              strokeWidth={width}
-              style={{ filter: "blur(" + [42, 21, 8, 3, 0][i] + "px)" }}
-            />
-          ))}
-        </g>
-      </svg>
-    </div>
   );
 }
 
@@ -164,8 +88,8 @@ function Preview() {
           <svg width="100%" viewBox="0 0 500 155">
             <defs>
               <linearGradient id="shade" x2="0" y2="1">
-                <stop stopColor="#9c43fa" stopOpacity=".6" />
-                <stop offset="1" stopColor="#8c35eb" stopOpacity="0" />
+                <stop stopColor="#fa6d52" stopOpacity=".6" />
+                <stop offset="1" stopColor="#eb664e" stopOpacity="0" />
               </linearGradient>
             </defs>
             {[30, 65, 100, 135].map((y) => (
@@ -178,7 +102,7 @@ function Preview() {
             <path
               d="M0 125 C45 126 54 72 91 90 S142 139 194 85 S251 34 289 68 S346 84 388 38 S456 56 500 15"
               fill="none"
-              stroke="#b560ff"
+              stroke="#ff7960"
               strokeWidth="3"
             />
           </svg>
@@ -252,7 +176,31 @@ export function NewUser({ create, busy }) {
 }
 
 export default function Landing({ api, enter }) {
-  const [menu, showMenu] = useState(false);
+  const frame = useRef(),
+    information = useRef();
+  const [view, setView] = useState("");
+  useEffect(() => {
+    function launch(action, email = "") {
+      if (["preview", "features", "faq"].includes(action)) {
+        setView(action);
+        information.current.showModal();
+      } else if (["login", "verify"].includes(action)) {
+        save(action === "login" ? email : "");
+        open(action);
+      }
+    }
+    function receive(e) {
+      if (
+        e.origin === location.origin &&
+        e.source === frame.current?.contentWindow &&
+        typeof e.data?.email === "string"
+      )
+        launch(e.data.action, e.data.email);
+    }
+    window.addEventListener("message", receive);
+    launch(location.hash.slice(1));
+    return () => window.removeEventListener("message", receive);
+  }, []);
   const modal = useRef(),
     token = useRef(null);
   const [mode, set] = useState("login"),
@@ -304,114 +252,78 @@ export default function Landing({ api, enter }) {
   }
   return (
     <div className="landing" id="home">
-      <Sky />
-      <header>
-        <a href="#home">
-          <Brand />
-        </a>
+      <iframe
+        ref={frame}
+        title="OpsGuardian workspace access"
+        srcDoc={access}
+      />
+      <dialog
+        className="information"
+        ref={information}
+        aria-label={
+          view === "faq"
+            ? "Frequently asked questions"
+            : view === "features"
+              ? "Features"
+              : "Dashboard preview"
+        }
+      >
         <button
-          className="mobile bare"
-          aria-expanded={menu}
-          aria-label="Toggle navigation"
-          onClick={() => showMenu(!menu)}
+          className="close"
+          aria-label="Close"
+          onClick={() => information.current.close()}
         >
-          ☰
+          ×
         </button>
-        <div
-          className={menu ? "menu visibleMenu" : "menu"}
-          onClick={() => showMenu(false)}
-        >
-          <a href="#home">Home</a>
-          <a href="#preview">Dashboard</a>
-          <a href="#features">Features</a>
-          <a href="#faq">FAQ</a>
-        </div>
-        <button className="sign" onClick={() => open("login")}>
-          Sign in
-        </button>
-      </header>
-      <div className="hero">
-        <h1>
-          <i>
-            <b>
-              <span>OpsGuardian</span> <u>keeps</u>
-            </b>
-          </i>
-          <i>
-            <b>
-              <s>keeps </s>your team <strong>in control.</strong>
-            </b>
-          </i>
-        </h1>
-        <p>
-          Review invoices, investigate incidents and approve risky actions
-          <br className="wide" /> in one shared workspace.
-        </p>
-        <button onClick={() => open("login")}>
-          Get started{" "}
-          <svg
-            aria-hidden="true"
-            style={{ display: "inline", marginLeft: 6 }}
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-          >
-            <path
-              d="M1 11L11 1M2 1H11V10"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
-        </button>
-        <a className="secondary" href="#features">
-          Learn more
-        </a>
-      </div>
-      <Preview />
-      <div id="features">
-        <h2>One workspace. Two desks.</h2>
-        <div className="gridbox">
-          {[
-            [
-              "Finance desk",
-              "Check vendors, budgets and duplicate invoices before scheduling a simulated payment.",
-            ],
-            [
-              "Incident desk",
-              "Trace alerts through service logs and recent changes. Review a proposed fix before it runs.",
-            ],
-            [
-              "Approval queue",
-              "See why an action was flagged. Approve, edit or reject it with an audit trail.",
-            ],
-          ].map(([title, desc], i) => (
-            <section key={title}>
-              <small>0{i + 1}</small>
-              <h3>{title}</h3>
-              {desc}
-            </section>
-          ))}
-        </div>
-      </div>
-      <div id="faq">
-        <h2>Frequently asked questions</h2>
-        <details>
-          <summary>How do I use my own email?</summary>Choose Create account
-          below Sign in. A workspace admin verifies access first. You can then
-          set your name, email and a unique password.
-        </details>
-        <details>
-          <summary>Can I use real invoices?</summary>Use fictional data only.
-          This is a shared simulation. Payments and infrastructure changes are
-          simulated.
-        </details>
-        <details>
-          <summary>Who can approve a run?</summary>Approvers review medium-risk
-          actions. Admins can also review high-risk actions. You cannot approve
-          your own run.
-        </details>
-      </div>
+        {view === "preview" && <Preview />}
+        {view === "features" && (
+          <div id="features">
+            <h2>One workspace. Two desks.</h2>
+            <div className="gridbox">
+              {[
+                [
+                  "Finance desk",
+                  "Check vendors, budgets and duplicate invoices before scheduling a simulated payment.",
+                ],
+                [
+                  "Incident desk",
+                  "Trace alerts through service logs and recent changes. Review a proposed fix before it runs.",
+                ],
+                [
+                  "Approval queue",
+                  "See why an action was flagged. Approve, edit or reject it with an audit trail.",
+                ],
+              ].map(([title, desc], i) => (
+                <section key={title}>
+                  <small>0{i + 1}</small>
+                  <h3>{title}</h3>
+                  {desc}
+                </section>
+              ))}
+            </div>
+          </div>
+        )}
+        {view === "faq" && (
+          <div id="faq">
+            <h2>Frequently asked questions</h2>
+            <details>
+              <summary>How do I use my own email?</summary>Choose Create account
+              below Sign in. A workspace admin verifies access first. You can
+              then set your name, email and a unique password.
+            </details>
+            <details>
+              <summary>Can I use real invoices?</summary>Use fictional data
+              only. This is a shared simulation. Payments and infrastructure
+              changes are simulated.
+            </details>
+            <details>
+              <summary>Who can approve a run?</summary>Approvers review
+              medium-risk actions. Admins can also review high-risk actions. You
+              cannot approve your own run.
+            </details>
+          </div>
+        )}
+      </dialog>
       <dialog
         ref={modal}
         aria-labelledby="title"
@@ -473,7 +385,7 @@ export default function Landing({ api, enter }) {
                 name="email"
                 type="email"
                 autoComplete="username"
-                defaultValue={mode === "ready" ? email : ""}
+                defaultValue={mode === "ready" || mode === "login" ? email : ""}
                 required
               />
             </label>

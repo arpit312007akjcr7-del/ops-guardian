@@ -1,11 +1,11 @@
 .rd {
-  --face: "Plus Jakarta Sans Variable", var(--body);
+  --face: var(--body);
   --line: #ffffff17;
-  --soft: #aaa6bc;
+  --soft: #afafaf;
   max-width: 1250px;
   margin: auto;
   overflow-wrap: anywhere;
-  color: #f7f5ff;
+  color: #f9f9f9;
   font-size: 14px;
 }
 .rd h1,
@@ -77,15 +77,15 @@
   margin-bottom: 15px;
 }
 .rdTop > a {
-  color: #c4a3ff;
+  color: #ffb1a3;
 }
 .rdTop span {
-  color: #615876;
+  color: #765d58;
 }
 .rdTop button {
   margin-left: auto;
   padding: 8px;
-  color: #d8c3f7;
+  color: #f7cbc3;
   background: #ffffff08;
   border: 1px solid var(--line);
   box-shadow: none;
@@ -103,7 +103,7 @@
 }
 .rd .state,
 .riskTag {
-  color: var(--ink, #bba1ff);
+  color: var(--ink, #ffb0a1);
   background: color-mix(in srgb, currentColor 9%, transparent);
   border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
   padding: 6px 12px;
@@ -144,7 +144,7 @@
 .receipt,
 .nextStep,
 .review {
-  background: #111018;
+  background: #181515;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 23px;
@@ -168,7 +168,7 @@
   top: 34px;
   bottom: -22px;
   width: 1px;
-  background: #34313f;
+  background: #3f3331;
 }
 .node,
 .receiptHead span,
@@ -183,23 +183,23 @@
   border-radius: 50%;
   width: 29px;
   height: 29px;
-  color: var(--ink, #b88dfb);
-  background: color-mix(in srgb, currentColor 12%, #111018);
+  color: var(--ink, #fb9e8d);
+  background: color-mix(in srgb, currentColor 12%, #181515);
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 .entry {
-  background: #17161f;
+  background: #1f1c1b;
   border: 1px solid #ffffff0d;
   border-radius: 13px;
   transition: border-color 0.2s;
 }
 .awaiting_approval .entry {
   border-color: #e6ad4b45;
-  background: linear-gradient(110deg, #2a2119, #18161d);
+  background: linear-gradient(110deg, #2a2119, #1d1b1a);
 }
 .entry:hover,
 .entry[open] {
-  border-color: #a076ed72;
+  border-color: #ed897672;
 }
 .entry summary {
   list-style: none;
@@ -213,7 +213,7 @@
 }
 .line > svg {
   flex-shrink: 0;
-  color: #bda1ff;
+  color: #ffb0a1;
 }
 .line b {
   font-size: 15px;
@@ -225,7 +225,7 @@
   font-size: 11px;
 }
 .entry .expand {
-  color: #a29bb6;
+  color: #a6a6a6;
   transition: transform 0.2s;
 }
 .entry[open] .expand {
@@ -239,11 +239,11 @@
 }
 .byline span + span:before {
   content: "·";
-  color: #757082;
+  color: #787878;
   margin-right: 7px;
 }
 .byline span:last-child {
-  color: var(--ink, #c7bbdd);
+  color: var(--ink, #cacaca);
 }
 .why {
   color: #f5cc90;
@@ -254,7 +254,7 @@
   border-top: 1px solid var(--line);
   padding: 14px 18px;
   font-size: 13px;
-  color: #ccc5dc;
+  color: #cfcfcf;
 }
 .payload h4 {
   font-weight: 600;
@@ -265,13 +265,13 @@
   font:
     12px/1.65 ui-monospace,
     monospace;
-  color: #d9cbf6;
+  color: #dedede;
 }
 .rd .undoRun {
   margin-top: 8px;
   padding: 7px;
-  background: #221a32;
-  color: #dcc0ff;
+  background: #322928;
+  color: #ffcac0;
   box-shadow: none;
 }
 .runSide {
@@ -284,9 +284,9 @@
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at right top, #7130d477, transparent 80%),
-    linear-gradient(115deg, #1d1333, #161125);
-  border-color: #b37cff42;
+    radial-gradient(ellipse at right top, #d45c4677, transparent 80%),
+    linear-gradient(115deg, #332826, #251e1d);
+  border-color: #ff907c42;
 }
 .receipt:before {
   content: "";
@@ -296,7 +296,7 @@
   background: repeating-radial-gradient(
     ellipse 74% 120% at 115% -35%,
     transparent 0 6px,
-    #dbacff30 7px,
+    #ffb9ac30 7px,
     transparent 8px
   );
   mask-image: linear-gradient(120deg, transparent 35%, black);
@@ -304,13 +304,13 @@
 .receiptHead {
   font-weight: 500;
   font-size: 13px;
-  color: #e3d7fa;
+  color: #e7e7e7;
   margin-bottom: 20px;
 }
 .receiptHead span {
-  background: #ad7dff26;
-  color: #d0adff;
-  border: 1px solid #caadff29;
+  background: #ff917d26;
+  color: #ffbaad;
+  border: 1px solid #ffbaad29;
   width: 33px;
   height: 33px;
   border-radius: 10px;
@@ -331,25 +331,25 @@
 .receipt p {
   margin-top: 5px;
   font-size: 13px;
-  color: #c9b3ec;
+  color: #ecbcb3;
 }
 .receiptLine {
-  border-top: 1px solid #dacfff21;
+  border-top: 1px solid #e3e3e321;
   margin-top: 20px;
   padding-top: 15px;
-  color: #c3b7d5;
+  color: #c5c5c5;
 }
 .receiptLine b {
   margin-left: auto;
   color: white;
 }
 .nextStep h2 svg {
-  color: #bb93fc;
+  color: #fca393;
 }
 .nextStep p,
 .review p,
 .muted {
-  color: #bdb7d0;
+  color: #c1c1c1;
   margin: 11px 0 19px;
   font-size: 14px;
   line-height: 1.65;
@@ -360,9 +360,9 @@
   margin-top: 10px;
 }
 .rd .primaryRun {
-  background: linear-gradient(112deg, #9e37fb, #7036eb);
+  background: linear-gradient(112deg, #ff8a73, #f0605a);
   color: white;
-  box-shadow: 0 5px 20px #7a21ff25;
+  box-shadow: 0 5px 20px #ff6f5425;
 }
 .rd .stopRun,
 .danger {
@@ -381,8 +381,8 @@
   border-top: 1px solid var(--line);
 }
 .planItem span {
-  color: #ca99ff;
-  background: #261940;
+  color: #ffa999;
+  background: #401f19;
   border-radius: 8px;
   width: 30px;
   height: 30px;
@@ -393,7 +393,7 @@
 .editPlan,
 .review details {
   margin: 14px 0;
-  color: #c4a3ff;
+  color: #ffb1a3;
 }
 .review {
   margin: 0 0 16px;
@@ -401,7 +401,7 @@
 }
 .review .rdTitle {
   margin-bottom: 16px;
-  color: #ccabff;
+  color: #ffb8ab;
 }
 .review .rdTitle > a {
   font-size: 16px;

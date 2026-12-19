@@ -59,7 +59,7 @@ const statusName = (s) =>
   })[s] || text(s);
 const reasons = (s) => read(s.risk_reasons_json, []).join(" · ");
 const title = (t) => tools[t]?.[0] || text(t);
-const format = (v) => JSON.stringify(v, null, 2);
+import { Summary, ActionFields, PlanEditor } from "./Details";
 
 function Badge({ status }) {
   return (
@@ -69,7 +69,7 @@ function Badge({ status }) {
     </span>
   );
 }
-function Step({ s, post, undoable, Amounts }) {
+function Step({ s, post, undoable, invoice, Amounts }) {
   const Icon = tools[s.tool_name]?.[1] || Layers;
   const State =
     {
@@ -110,15 +110,19 @@ function Step({ s, post, undoable, Amounts }) {
           )}
         </summary>
         <div className="payload">
-          <p>{reasons(s)}</p>
-          <Amounts raw={s.tool_output_json} />
-          <small>
-            {reversible ? "Reversible with approval" : "Cannot be undone"}
-          </small>
-          <h4>Tool input · {s.tool_name}</h4>
-          <pre>{format(read(s.tool_input_json))}</pre>
-          <h4>Result</h4>
-          <pre>{format(out)}</pre>
+          {s.status !== "awaiting_approval" && <p>{reasons(s)}</p>}
+          <Summary
+            action={read(s.tool_input_json)}
+            result={out}
+            raw={s.tool_output_json}
+            status={s.status}
+            invoice={invoice}
+            risk={s.risk_level}
+            Amounts={Amounts}
+          />
+          {s.status === "done" && reversible && (
+            <small>Reversible with approval</small>
+          )}
         </div>
       </details>
       {s.status === "done" && reversible && undoable && (
@@ -169,7 +173,10 @@ export default function RunDetail({
   const amount = pay.quote || pay;
   const finance = kind === "finance";
   const done = steps.filter((s) => s.status === "done").length;
-  const plan = read(data.plan_json, []);
+  const plan =
+    status === "planning" && Array.isArray(draft)
+      ? draft
+      : read(data.plan_json, []);
   const summary = data.final_summary;
   const desk = finance ? "Finance desk" : "Incident desk";
   const DeskIcon = finance ? Wallet : Activity;
@@ -234,12 +241,8 @@ export default function RunDetail({
               ))}
               {owner && (
                 <details className="editPlan">
-                  <summary>Edit plan JSON</summary>
-                  <textarea
-                    aria-label="Plan JSON"
-                    value={draft}
-                    onChange={(e) => F(e.target.value)}
-                  />
+                  <summary>Edit steps</summary>
+                  <PlanEditor plan={plan} change={F} kind={kind} />
                 </details>
               )}
             </>
@@ -248,6 +251,7 @@ export default function RunDetail({
               <Step
                 key={s.id}
                 s={s}
+                invoice={invoice}
                 post={post}
                 undoable={owner && !active}
                 Amounts={Amounts}
@@ -310,7 +314,8 @@ export default function RunDetail({
                   Approval required
                 </h2>
                 <p>
-                  {high ? "An admin" : "An approver or admin"} must review this step before the run can continue.{" "}
+                  {high ? "An admin" : "An approver or admin"} must review this
+                  step before the run can continue.{" "}
                   {owner
                     ? "You can’t approve your own run."
                     : !eligible
@@ -385,6 +390,7 @@ export default function RunDetail({
 }
 
 export function Review({ x, form, Amounts }) {
+  const [edited, setEdited] = useState(() => read(x.tool_input_json));
   const [decision, set] = useState("approve");
   return (
     <div className="rd review">
@@ -395,12 +401,13 @@ export function Review({ x, form, Amounts }) {
         <Badge status="awaiting_approval" />
       </div>
       <h2>{x.goal}</h2>
-      <Amounts raw={x.tool_output_json} />
       <p>{reasons(x)}</p>
-      <details>
-        <summary>Original input</summary>
-        <pre>{format(read(x.tool_input_json))}</pre>
-      </details>
+      <Summary
+        action={read(x.tool_input_json)}
+        result={read(x.tool_output_json)}
+        raw={x.tool_output_json}
+        Amounts={Amounts}
+      />
       <form onSubmit={form}>
         <label>
           Decision
@@ -415,13 +422,10 @@ export function Review({ x, form, Amounts }) {
           </select>
         </label>
         {decision === "edit" && (
-          <label>
-            Edited input
-            <textarea
-              name="edit"
-              defaultValue={format(read(x.tool_input_json))}
-            />
-          </label>
+          <>
+            <ActionFields action={edited} change={setEdited} />
+            <input type="hidden" name="edit" value={JSON.stringify(edited)} />
+          </>
         )}
         <label>
           {decision === "reject"

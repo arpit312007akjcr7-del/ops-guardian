@@ -114,15 +114,15 @@ pre {
   scroll-behavior: smooth;
 }
 body {
-  background: #030205;
-  color: #f9f8ff;
+  background: #050404;
+  color: #fbfbfb;
   font:
     15px/1.55 Arial,
     sans-serif;
 }
 nav {
-  background: #0d0915;
-  border-bottom: 1px solid #332640;
+  background: #151110;
+  border-bottom: 1px solid #402a26;
   gap: 16px;
   font-size: 14px;
 }
@@ -142,29 +142,29 @@ nav {
 section,
 article,
 dialog {
-  background: linear-gradient(135deg, #171020, #0c0a11);
-  border: 1px solid #30263e;
+  background: linear-gradient(135deg, #201a19, #110f0e);
+  border: 1px solid #3e2a26;
 }
 article {
-  border-left: 3px solid #9347ed;
+  border-left: 3px solid #ed674e;
 }
 small,
 .landing p,
 #features section,
 #faq details {
-  color: #bdb6ca;
+  color: #bfbfbf;
 }
 a:hover,
 .switch:hover {
-  color: #cd92ff;
+  color: #ffa392;
 }
 button,
 .link,
 .secondary {
-  background: linear-gradient(115deg, #aa2aff, #7416f8);
+  background: linear-gradient(115deg, #ff6f54, #f86c52);
   box-shadow:
     inset 0 1px 1px #ffffff52,
-    0 0 24px #9015ff25;
+    0 0 24px #ff6f5425;
   border-radius: 24px;
   padding: 10px 23px;
   font-weight: 600;
@@ -178,12 +178,12 @@ input,
 select,
 textarea,
 pre {
-  background: #0a0710;
+  background: #100d0c;
   color: #fff;
-  border-color: #382d4a;
+  border-color: #4a322d;
 }
 :focus-visible {
-  outline: 2px solid #be78ff;
+  outline: 2px solid #ff8d78;
   outline-offset: 3px;
 }
 .LOW {
@@ -202,12 +202,12 @@ pre {
 }
 main {
   min-height: 90vh;
-  background: radial-gradient(ellipse at top, #5619a42b, transparent 55%);
+  background: radial-gradient(ellipse at top, #a447362b, transparent 55%);
 }
 .landing {
   isolation: isolate;
   overflow: hidden;
-  background: #020103;
+  background: #030202;
   position: relative;
   min-height: 100vh;
   padding: 0 5vw 90px;
@@ -225,11 +225,11 @@ main {
     radial-gradient(
       ellipse 36% 48% at 50% -8%,
       #000 45%,
-      #16072a 83%,
-      #7e1bff4d 99%,
+      #2a1e1b 83%,
+      #ff6f544d 99%,
       transparent
     ),
-    radial-gradient(ellipse at 50% 12%, #40067580, transparent 58%);
+    radial-gradient(ellipse at 50% 12%, #75170680, transparent 58%);
 }
 .sky > * {
   position: absolute;
@@ -245,12 +245,12 @@ main {
   height: 1px;
   background: linear-gradient(
     90deg,
-    #905cff00,
-    #cd97ff 40%,
-    #f5deff,
-    #9a5bff00
+    #ff755c00,
+    #ffa797 40%,
+    #f1f1f1,
+    #ff755b00
   );
-  box-shadow: 0 0 6px #ba66ff;
+  box-shadow: 0 0 6px #ff7e66;
   transform-origin: right;
   transform: rotate(-18deg);
   left: -10%;
@@ -276,7 +276,7 @@ header {
 }
 .menu {
   gap: 34px;
-  color: #ddd6ec;
+  color: #e0e0e0;
   padding-right: 50px;
 }
 .menu a:first-child {
@@ -299,8 +299,8 @@ header {
   margin: 0 auto 20px;
 }
 .hero h1 span {
-  color: #a245ff;
-  background: linear-gradient(100deg, #8424ff, #c062ff);
+  color: #ff6f54;
+  background: linear-gradient(100deg, #ff6f54, #ff7a62);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -319,7 +319,7 @@ header {
   padding-left: 6px;
 }
 .secondary {
-  background: #18161d;
+  background: #1d1b1a;
   box-shadow: inset 0 1px 1px #ffffff20;
   color: #eee;
 }
@@ -328,11 +328,11 @@ header {
   margin: 60px auto 0;
   border-radius: 20px;
   position: relative;
-  border: 1px solid #51316c;
+  border: 1px solid #6c3a31;
   background:
-    radial-gradient(ellipse 66% 44% at 50% 0%, #6c24af97, transparent),
-    linear-gradient(175deg, #1b0d2d, #07060b 45%);
-  box-shadow: 0 -9px 55px #8e20fd35;
+    radial-gradient(ellipse 66% 44% at 50% 0%, #af4c3a97, transparent),
+    linear-gradient(175deg, #2d2220, #0b0909 45%);
+  box-shadow: 0 -9px 55px #fd6e5335;
   overflow: hidden;
 }
 .preview:before {
@@ -343,12 +343,12 @@ header {
   background: linear-gradient(
     90deg,
     transparent,
-    #8b24ff,
+    #ff6f54,
     #ffe3ff,
-    #8b24ff,
+    #ff6f54,
     transparent
   );
-  filter: drop-shadow(0 0 8px #c745ff);
+  filter: drop-shadow(0 0 8px #ff6f54);
 }
 .bar {
   padding: 19px 25px;
@@ -362,7 +362,7 @@ header {
   margin-left: auto;
 }
 .bar i {
-  background: #401c68;
+  background: #68281c;
   padding: 6px 8px;
   border-radius: 50%;
   font: 12px/1.5 Arial;
@@ -421,10 +421,10 @@ h3 {
   margin: 10px 0;
 }
 #features small {
-  color: #cb89ff;
+  color: #ff9b89;
 }
 #faq details {
-  border-bottom: 1px solid #292330;
+  border-bottom: 1px solid #302b2b;
   padding: 18px 0;
 }
 #faq summary {
@@ -437,10 +437,10 @@ dialog {
   padding: 30px;
   color: white;
   border-radius: 22px;
-  box-shadow: 0 0 80px #8b28ff33;
+  box-shadow: 0 0 80px #ff6f5433;
 }
 dialog::backdrop {
-  background: #030008be;
+  background: #080505be;
   backdrop-filter: blur(9px);
 }
 dialog h2,
@@ -459,7 +459,7 @@ dialog input {
 .switch {
   box-shadow: none;
   background: none;
-  color: #ca99ff;
+  color: #ffa999;
   padding: 4px 0;
 }
 .close {

@@ -1,3 +1,4 @@
+import { Fields, AuditDetails, label } from "./Details";
 import RunDetail, { Review } from "./RunDetail";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -79,7 +80,14 @@ function App() {
       await fn();
     } catch (e) {
       if (e.response?.status === 401) U(null);
-      E(JSON.stringify(e.response?.data?.detail || e.message));
+      const detail = e.response?.data?.detail;
+      E(
+        Array.isArray(detail)
+          ? detail.map((v) => v.msg).join(" ")
+          : typeof detail === "string"
+            ? detail
+            : e.message,
+      );
     } finally {
       B(false);
     }
@@ -109,8 +117,8 @@ function App() {
         })),
       };
     }
-    if (run && x.status === "planning") F(pretty(JSON.parse(x.plan_json)));
-    if (path === "/policy") F(pretty(x));
+    if (run && x.status === "planning") F(JSON.parse(x.plan_json));
+    if (path === "/policy") F(x);
     D(x);
   }
   useEffect(() => {
@@ -214,21 +222,18 @@ function App() {
                       let f = new FormData();
                       f.append("file", e.target.files[0]);
                       task(async () =>
-                        F(pretty((await api.post("/invoices/upload", f)).data)),
+                        F((await api.post("/invoices/upload", f)).data),
                       );
                     }}
                   />
-                  {draft && (
+                  {Array.isArray(draft?.items) && (
                     <>
                       <b>What I understood · correct before saving</b>
-                      <textarea
-                        value={draft}
-                        onChange={(e) => F(e.target.value)}
-                      />
+                      <Fields data={draft} change={F} invoice />
                       <button
                         onClick={() =>
                           task(async () => {
-                            await api.post("/invoices", JSON.parse(draft));
+                            await api.post("/invoices", draft);
                             F("");
                             await load();
                           })
@@ -289,7 +294,7 @@ function App() {
               start={() =>
                 task(async () => {
                   await api.patch(path + "/plan", {
-                    actions: JSON.parse(draft),
+                    actions: draft,
                   });
                   await api.post(path + "/start");
                   await load();
@@ -320,11 +325,11 @@ function App() {
                 Low up to {money(data.low_max)} · Medium up to{" "}
                 {money(data.medium_max)}
               </p>
-              <textarea value={draft} onChange={(e) => F(e.target.value)} />
+              <Fields data={draft} change={F} />
               <button
                 onClick={() =>
                   task(async () => {
-                    await api.put(path, JSON.parse(draft));
+                    await api.put(path, draft);
                     await load();
                   })
                 }
@@ -380,9 +385,10 @@ function App() {
                 .map((x) => (
                   <details key={x.id}>
                     <summary>
-                      {x.ts} · {x.event_type} · #{x.run_id}
+                      {new Date(x.ts).toLocaleString("en-IN")} ·{" "}
+                      {label(x.event_type)} {x.run_id && " · Run #" + x.run_id}
                     </summary>
-                    <pre>{pretty(x)}</pre>
+                    <AuditDetails event={x} />
                   </details>
                 ))}
             </>

@@ -50,7 +50,7 @@ const icons = {
 const statuses = [
   ["completed", "Completed", CircleCheck, "#48dfb2"],
   ["awaiting_approval", "Awaiting approval", Clock3, "#ffbf61"],
-  ["halted", "Halted", OctagonPause, "#b092ff"],
+  ["halted", "Halted", OctagonPause, "#ffa392"],
   ["failed", "Failed", CircleX, "#ff7897"],
 ];
 export function Workspace({
@@ -233,13 +233,13 @@ function History({ runs }) {
           >
             <defs>
               <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
-                <stop stopColor="#994fff" stopOpacity=".52" />
-                <stop offset="100%" stopColor="#8b51ff" stopOpacity=".015" />
+                <stop stopColor="#ff6f54" stopOpacity=".52" />
+                <stop offset="100%" stopColor="#ff6f54" stopOpacity=".015" />
               </linearGradient>
             </defs>
             <CartesianGrid
               vertical={false}
-              stroke="#282536"
+              stroke="#36302f"
               strokeDasharray="4 5"
             />
             <XAxis
@@ -248,7 +248,7 @@ function History({ runs }) {
               axisLine={false}
               tickMargin={9}
               minTickGap={20}
-              stroke="#9995b1"
+              stroke="#a0a0a0"
               fontSize={11}
             />
             <YAxis
@@ -256,29 +256,29 @@ function History({ runs }) {
               tickLine={false}
               axisLine={false}
               allowDecimals={false}
-              stroke="#9995b1"
+              stroke="#a0a0a0"
               fontSize={11}
               domain={[0, (max) => Math.max(max, 3)]}
             />
             <Tooltip
               contentStyle={{
-                background: "#161321",
-                border: "1px solid #3d3651",
+                background: "#211c1b",
+                border: "1px solid #513a36",
                 borderRadius: 12,
               }}
-              itemStyle={{ color: "#c9aaff" }}
+              itemStyle={{ color: "#ffb7aa" }}
             />
             <Area
               type="monotone"
               dataKey="runs"
               name="Runs"
-              stroke="#ab79ff"
+              stroke="#ff8e79"
               strokeWidth={3}
               fill="url(#violet)"
               isAnimationActive={false}
               dot={
                 days === 7
-                  ? { r: 3, fill: "#b485ff", stroke: "#26154a" }
+                  ? { r: 3, fill: "#ff9885", stroke: "#4a1d15" }
                   : false
               }
             />
@@ -297,15 +297,15 @@ function Completion({ runs }) {
     <div className="panel completion">
       <div className="row">
         <h2>Completion rate</h2>
-        <ShieldCheck color="#b99aff" size={21} />
+        <ShieldCheck color="#ffaa9a" size={21} />
       </div>
       <div className="finishDial">
         <svg viewBox="0 0 160 160" aria-hidden="true">
           <defs>
             <linearGradient id="arcDone" x1="0" y1="0" x2="1" y2="1">
-              <stop stopColor="#e2aeff" />
-              <stop offset=".48" stopColor="#a56aff" />
-              <stop offset="1" stopColor="#663ff5" />
+              <stop stopColor="#ffbbae" />
+              <stop offset=".48" stopColor="#ff816a" />
+              <stop offset="1" stopColor="#f56a51" />
             </linearGradient>
           </defs>
           <circle
@@ -313,7 +313,7 @@ function Completion({ runs }) {
             cy="80"
             r="68"
             fill="none"
-            stroke="#292437"
+            stroke="#37302f"
             strokeWidth="13"
           />
           <circle

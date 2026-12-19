@@ -1,6 +1,6 @@
 :root {
   --body: "Inter Variable", sans-serif;
-  --title: "Space Grotesk Variable", sans-serif;
+  --title: var(--body);
 }
 body,
 button,
@@ -20,19 +20,19 @@ h3,
   letter-spacing: -0.045em;
 }
 body {
-  background: #07060b;
+  background: #0b0909;
   font-size: 14px;
-  color: #f7f7f8;
+  color: #f7f7f7;
 }
 .work {
   --edge: #ffffff12;
-  --sub: #aaa6bb;
-  --box: #111018;
+  --sub: #aeaeae;
+  --box: #181515;
   --rail: 234px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 70% 460px at 62% -90px, #541a902d, transparent),
-    #08070c;
+    radial-gradient(ellipse 70% 460px at 62% -90px, #903f302d, transparent),
+    #0c0a0a;
 }
 .work svg:not(.brand svg) {
   flex-shrink: 0;
@@ -47,7 +47,7 @@ body {
   border: 0;
   border-right: 1px solid var(--edge);
   padding: 0 16px 18px;
-  background: #0c0b11;
+  background: #110f0e;
   align-items: stretch;
   flex-flow: column nowrap;
   gap: 5px;
@@ -85,12 +85,12 @@ body {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: #92899e;
+  color: #939393;
   font-weight: 600;
 }
 .side a {
   border: 1px solid transparent;
-  color: #bebacc;
+  color: #c1c1c1;
   font-weight: 500;
   padding: 12px 14px;
   gap: 13px;
@@ -109,12 +109,12 @@ body {
   color: white;
 }
 .side a[aria-current] {
-  background: linear-gradient(100deg, #873cff40, #7936c91a);
-  border-color: #ab75ff38;
-  color: #e2cbff;
+  background: linear-gradient(100deg, #ff6f5440, #c957421a);
+  border-color: #ff8b7538;
+  color: #e4e4e4;
 }
 .side a[aria-current] svg {
-  color: #bc89ff;
+  color: #ff9b89;
 }
 .profile {
   margin-top: auto;
@@ -140,9 +140,9 @@ body {
   text-overflow: ellipsis;
 }
 .initials {
-  color: #e6d5ff;
-  background: linear-gradient(135deg, #6839ad, #33155b);
-  border: 1px solid #ba7bff4f;
+  color: #e9e9e9;
+  background: linear-gradient(135deg, #ad4b39, #5b2015);
+  border: 1px solid #ff907b4f;
   border-radius: 50%;
   width: 36px;
   text-align: center;
@@ -155,7 +155,7 @@ body {
   background: none;
   box-shadow: none;
   padding: 6px;
-  color: #cdbde6;
+  color: #d0d0d0;
   margin: 0;
 }
 .mobile {
@@ -169,11 +169,11 @@ body {
   height: 66px;
   border-bottom: 1px solid var(--edge);
   gap: 10px;
-  color: #a09aad;
+  color: #a2a2a2;
   font-size: 13px;
 }
 .trail b {
-  color: #dedbe9;
+  color: #e1e1e1;
   font-weight: 500;
 }
 .sim,
@@ -186,9 +186,9 @@ body {
 }
 .sim {
   margin-left: auto;
-  background: #9d43ff14;
-  color: #cfacff;
-  border: 1px solid #b583ff33;
+  background: #ff6f5414;
+  color: #ffb9ac;
+  border: 1px solid #ff968333;
 }
 .work main {
   padding: 30px 4% 60px;
@@ -227,7 +227,7 @@ body {
 }
 .square,
 .outlineBtn {
-  background: #18151f;
+  background: #1f1b1b;
   border: 1px solid #ffffff18;
   box-shadow: none;
 }
@@ -237,16 +237,16 @@ body {
 }
 .solidBtn,
 .landing button:not(.bare, .switch, .close) {
-  background: linear-gradient(108deg, #a020ff, #7a1cf8);
+  background: linear-gradient(108deg, #ff8a73, #f0605a);
   box-shadow:
     inset 0 1px 0 #ffffff42,
-    0 4px 22px #882cff30;
+    0 4px 22px #ff6f5430;
 }
 .tools > *:hover,
 .landing button:not(.bare, .switch, .close):hover {
   color: white;
   filter: brightness(1.15);
-  box-shadow: 0 0 26px #9625ff60;
+  box-shadow: 0 0 26px #ff6f5460;
 }
 .overview {
   display: grid;
@@ -287,7 +287,7 @@ body {
   box-shadow: none;
   font-size: 13px;
   font-weight: 500;
-  color: #c5c1d3;
+  color: #c8c8c8;
 }
 .stats button[aria-pressed="true"],
 .stats button:hover {
@@ -328,10 +328,10 @@ body {
 .finder {
   gap: 8px;
   border: 1px solid #ffffff15;
-  background: #191720;
+  background: #201d1c;
   padding: 0 10px;
   border-radius: 9px;
-  color: #bcb6d0;
+  color: #c1c1c1;
   font-size: 12px;
   height: 34px;
 }
@@ -348,7 +348,7 @@ body {
   cursor: pointer;
 }
 .period option {
-  background: #171420;
+  background: #201c1b;
 }
 .finder input {
   width: 145px;
@@ -356,19 +356,19 @@ body {
 .countline {
   gap: 8px;
   font-size: 12px;
-  color: #b8b2cb;
+  color: #bcbcbc;
   margin: 12px 0;
 }
 .countline em,
 .pill em {
   width: 7px;
   height: 7px;
-  background: #a166ff;
+  background: #ff7e66;
   border-radius: 50%;
 }
 .completion {
   background:
-    radial-gradient(ellipse at center, #381e5e42, transparent 70%), var(--box);
+    radial-gradient(ellipse at center, #5e281e42, transparent 70%), var(--box);
 }
 .finishDial {
   position: relative;
@@ -377,7 +377,7 @@ body {
   text-align: center;
 }
 .finishDial svg {
-  filter: drop-shadow(0 0 11px #ab53ff33);
+  filter: drop-shadow(0 0 11px #ff6f5433);
 }
 .finishDial div {
   position: absolute;
@@ -419,12 +419,12 @@ body {
   padding: 16px 24px;
   border-top: 1px solid var(--edge);
   font-size: 13px;
-  color: #c3bdcf;
+  color: #c5c5c5;
 }
 .cols {
   background: #ffffff03;
   padding-block: 10px;
-  color: #9791aa;
+  color: #9b9b9b;
   font-size: 12px;
 }
 .runRow > span {
@@ -433,14 +433,14 @@ body {
 .goal {
   gap: 12px;
   min-width: 0;
-  color: #b490ff;
+  color: #ffa190;
 }
 .goal div {
   min-width: 0;
 }
 .goal b {
   font-weight: 500;
-  color: #f5f3fa;
+  color: #f6f6f6;
 }
 .pill {
   background: color-mix(in srgb, var(--tone) 10%, transparent);
@@ -453,7 +453,7 @@ body {
   height: 6px;
 }
 .clear {
-  color: #caa6ff;
+  color: #ffb4a6;
   display: flex;
   gap: 8px;
   margin: 0 18px 10px;
@@ -469,7 +469,7 @@ body {
   font-size: 13px;
 }
 .riskline div {
-  background: #262332;
+  background: #322d2c;
   height: 6px;
   border-radius: 9px;
 }
@@ -679,7 +679,7 @@ body {
   font-weight: 700;
 }
 .hero h1 span {
-  background-image: linear-gradient(100deg, #8411ff, #b34dff);
+  background-image: linear-gradient(100deg, #ff6f54, #ff6f54);
 }
 .preview {
   isolation: isolate;
@@ -810,9 +810,9 @@ body {
     top: 85%;
     display: grid;
     gap: 10px;
-    background: #16101f;
+    background: #1f1a19;
     padding: 16px;
-    border: 1px solid #342244;
+    border: 1px solid #442722;
     border-radius: 16px;
   }
   .landing .sign {
@@ -857,7 +857,7 @@ body {
 .profile strong {
   font-family: var(--body);
   font-weight: 600;
-  color: #eeeaf8;
+  color: #f0f0f0;
   font-size: 13px;
   white-space: normal;
   line-height: 1.35;
@@ -920,5 +920,79 @@ body {
   }
   .hero h1 i:first-child {
     font-size: 1.08em;
+  }
+}
+
+/* Access screen and workspace share a warm primary accent. */
+#home.landing {
+  padding: 0;
+  min-height: 100dvh;
+  background: black;
+}
+#home iframe {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+}
+#home dialog {
+  background: #101010;
+  border: 1px solid #ffffff29;
+  box-shadow: 0 14px 90px #000b;
+  max-height: 90dvh;
+}
+#home dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(10px);
+}
+#home .information {
+  width: min(1080px, 94vw);
+  padding: 48px 24px 24px;
+}
+#home .information :is(#features, #faq, #preview) {
+  margin: 0 auto;
+}
+#home .information h2 {
+  margin-top: 0;
+}
+#home .information .close {
+  z-index: 2;
+}
+#home .switch,
+#home .close {
+  color: #ff9e8e;
+}
+#home dialog form button,
+.work .solidBtn,
+.work .rd .primaryRun,
+.work section button:not(.stop, .bare, .square, .switch, .close) {
+  background: linear-gradient(#ff8a73, #f0605a);
+  color: #250b08;
+  box-shadow: inset 0 2px 3px #ffffff45;
+}
+#home input,
+#home select {
+  background: #050505;
+  border: 1px solid #ffffff2e;
+}
+#home :focus-visible,
+.work :focus-visible {
+  outline-color: #ff9987;
+}
+.work {
+  background: #000;
+  --box: #111;
+  --edge: #ffffff1f;
+  --sub: #b4b4b4;
+}
+.work .side {
+  background: #080808;
+}
+.work .rd {
+  --face: var(--body);
+}
+@media (max-width: 600px) {
+  #home .information {
+    padding: 46px 14px 16px;
   }
 }

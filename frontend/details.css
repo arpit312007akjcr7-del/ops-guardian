@@ -1,0 +1,80 @@
+.facts {
+  display: grid;
+  gap: 0;
+  margin: 5px 0 12px;
+  font-size: 13px;
+}
+.facts:empty,
+.amountList:empty {
+  display: none;
+}
+.facts > div {
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff10;
+  padding: 9px 0;
+}
+.facts dt {
+  color: #afafaf;
+}
+.facts dd {
+  color: #f8f8f8;
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.rd .amountList p {
+  font-size: 13px;
+  margin: 7px 0;
+  color: #d0d0d0;
+}
+.rd .amountList b {
+  font-size: 21px;
+  color: white;
+}
+.cleanForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 0 14px;
+  margin: 12px 0;
+  color: #d0d0d0;
+  font-size: 13px;
+}
+.cleanForm label {
+  min-width: 0;
+}
+.cleanForm input,
+.cleanForm select {
+  font-size: 14px;
+  color: white;
+}
+.planFields fieldset {
+  border: 1px solid #ffffff20;
+  padding: 10px 14px;
+  min-width: 0;
+  margin: 16px 0;
+  border-radius: 14px;
+}
+.planFields legend {
+  color: #ffbeb2;
+  padding-inline: 6px;
+}
+.miniOps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rd .miniOps button {
+  padding: 7px 10px;
+  background: #352f2d;
+  color: #f0f0f0;
+  box-shadow: none;
+  font-size: 12px;
+}
+.evidence {
+  padding: 10px 0;
+  border-top: 1px solid #ffffff12;
+  overflow-wrap: anywhere;
+}
