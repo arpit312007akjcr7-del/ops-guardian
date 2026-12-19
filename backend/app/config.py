@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     github_token: SecretStr | None = None
     github_demo_repo: str
     exchange_api_url: str
-    base_currency: str
+    base_currency: Literal["INR"]
     max_agent_iterations: int = Field(gt=0)
     max_tool_calls_per_run: int = Field(gt=0)
     review_loop_max: int = Field(gt=0)

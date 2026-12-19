@@ -1,3 +1,4 @@
+from decimal import Decimal, ROUND_HALF_UP
 import hashlib, json, time
 from contextlib import asynccontextmanager
 from fastapi import HTTPException
@@ -118,9 +119,10 @@ async def execute(u, r, a, author="executor", approval=None, undo=None):
             out = dict(inv) if t == "get_invoice" else {"duplicate": dup}
             if t in ("schedule_payment", "convert_currency"):
                 n, source = await rate(inv["currency"])
-                amount = round(float(inv["amount"]) * n, 2)
-                out = {"base_amount": amount, "rate_source": source}
-                if n != 1:
+                amount = (inv["amount"] * n).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                check(amount > 0, "Amount below one paise")
+                out = {"base_amount": str(amount), "currency": "INR", "rate_source": source, "source_amount": str(inv["amount"]), "source_currency": inv["currency"]}
+                if inv["currency"] != "INR":
                     m.append("Currency conversion")
                 if source == "demo fallback":
                     h.append("Estimated rate")
@@ -129,20 +131,19 @@ async def execute(u, r, a, author="executor", approval=None, undo=None):
                 budget = await d.fetchrow(
                     "select * from budgets where department='Engineering' order by period desc limit 1 for update"
                 )
-                ratio = (float(budget["spent_amount"]) + amount) / float(
-                    budget["limit_amount"]
-                )
-                if ratio > 1:
+                check(budget and budget["currency"] == "INR", "INR budget required")
+                projected = budget["spent_amount"] + amount
+                if projected > budget["limit_amount"]:
                     h.append("Budget exceeded")
-                elif ratio >= 0.9:
+                elif projected >= Decimal("0.9") * budget["limit_amount"]:
                     m.append("Nearly exhausted")
                 if dup:
                     h.append("Duplicate invoice")
                 if inv["vendor_status"] != "active" or inv["changed"]:
                     h.append("Vendor flagged")
                 if sum(
-                    float(x["amount"]) for x in json.loads(inv["line_items_json"])
-                ) != float(inv["amount"]):
+                    Decimal(str(x["amount"])) for x in json.loads(inv["line_items_json"])
+                ) != inv["amount"]:
                     h.append("Line item mismatch")
                 if suspicious(inv["raw_text"]):
                     h.append("Invoice injection")
@@ -178,7 +179,8 @@ async def execute(u, r, a, author="executor", approval=None, undo=None):
             )
         risk, reasons = classify(a, p, amount, h, m)
         args = a.model_dump()
-        key = digest([args, undo])
+        quote = out if t in ("schedule_payment", "convert_currency") else None
+        key = digest([args, undo, quote])
         pending = risk != "LOW"
         if approval:
             role = "admin" if risk == "HIGH" else "approver"
@@ -200,18 +202,18 @@ async def execute(u, r, a, author="executor", approval=None, undo=None):
             == "false"
         )
         if pending:
-            out = {"undo": undo}
+            out = {"undo": undo, "quote": quote}
         elif t == "schedule_payment":
             out["payment"] = await d.fetchval(
                 "insert into payments(invoice_id,amount,currency,status,scheduled_for,created_by_run_id) values($1,$2,$3,'scheduled',current_date+1,$4) returning id",
                 i,
-                inv["amount"],
-                inv["currency"],
+                amount,
+                settings.base_currency,
                 r,
             )
             await d.execute("update invoices set status='scheduled' where id=$1", i)
             await d.execute(
-                "update budgets set spent_amount=spent_amount+$1::float8 where id=$2",
+                "update budgets set spent_amount=spent_amount+$1::numeric where id=$2",
                 amount,
                 budget["id"],
             )
@@ -230,8 +232,8 @@ async def execute(u, r, a, author="executor", approval=None, undo=None):
             if old:
                 b = json.loads(old)
                 await d.execute(
-                    "update budgets set spent_amount=spent_amount-$1::float8 where id=$2",
-                    b["base_amount"],
+                    "update budgets set spent_amount=spent_amount-$1::numeric where id=$2",
+                    Decimal(str(b["base_amount"])),
                     b["budget"],
                 )
             out = {"voided": i}

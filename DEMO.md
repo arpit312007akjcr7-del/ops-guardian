@@ -21,7 +21,7 @@
 
 1. Sign in as requester. Open Finance desk, select INV-1042 and type “Schedule Acme”. Preview, inspect the JSON plan and start. Expand each result. Request undo after completion.
 2. In another browser window sign in as admin. Open Approvals, inspect the request and approve the void. Return to the dashboard and reopen the original run.
-3. Select INV-1043 for EUR. Live conversion requires review. An offline estimate raises the request to admin. Reject with a comment to demonstrate a safe stop.
+3. Select INV-1043 (₹1,50,000) for medium risk. Sign in as an approver to review it.
 4. In Incident desk use payment 2 and the default alert. Inspect the commit and diff. The malicious log triggers admin review. Reopen Approvals after each decision for rollback and void.
 5. Choose invoice 10 to see the injection warning. Stop before approval. Verify the hash chain in Audit log and export CSV.
 6. With a configured model, upload a fictitious PDF or image, correct the extracted invoice JSON, save it and choose the new invoice.

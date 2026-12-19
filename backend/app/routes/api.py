@@ -265,7 +265,7 @@ async def queue(u=U):
         return [
             dict(x)
             for x in await d.fetch(
-                """select a.*,s.tool_input_json,s.risk_reasons_json,r.goal from approvals a join run_steps s on s.id=a.step_id join agent_runs r on r.id=a.run_id where a.status='pending' and r.user_id<>$1 and (a.requested_role=$2 or $2='admin')""",
+                """select a.*,s.tool_input_json,s.tool_output_json,s.risk_reasons_json,r.goal from approvals a join run_steps s on s.id=a.step_id join agent_runs r on r.id=a.run_id where a.status='pending' and r.user_id<>$1 and (a.requested_role=$2 or $2='admin')""",
                 u.id,
                 u.role,
             )
@@ -297,7 +297,7 @@ async def decide(aid: int, body: Decision, bg: BackgroundTasks, u=U):
                 u.id,
                 body.comment,
                 a.model_dump_json(),
-                digest([a.model_dump(), undo]),
+                digest([a.model_dump(), undo, json.loads(x["tool_output_json"]).get("quote")]),
                 u.role,
                 aid,
             )

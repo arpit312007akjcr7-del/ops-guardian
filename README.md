@@ -77,8 +77,8 @@ flowchart TD
 
 | Risk | Demo rule | Permission |
 |---|---|---|
-| Low | Ordinary reads or clean payments up to USD 1,000 | Automatic |
-| Medium | Up to USD 10,000 above low threshold, conversion or restart | Approver or admin |
+| Low | Ordinary reads or clean payments up to ₹85,000 | Automatic |
+| Medium | Up to ₹8,50,000 above low threshold, conversion or restart | Approver or admin |
 | High | Larger amounts, duplicates, injection, rollback, void or bank edits | Admin |
 
 ## Security & Safety
@@ -95,3 +95,7 @@ The requester cannot approve their own run. The server rechecks policy and consu
 ## Implementation limits
 
 The offline goal box labels a preset plan for the selected record. With a Gemini key, ADK provides extraction and advisory planning with an incident review loop. The Python executor handles steps and resumes from database state. ADK does not autonomously execute the business tools or resume its original conversation after approval. Reviewer output is advisory. Step names are assigned by the executor. The timeline streams database snapshots. Processes interrupted during execution need manual review. The scanner is heuristic and cannot guarantee detection in documents. The default budget is Engineering. Seeded Git evidence is fictional. Rates use approximate fallback values. No external integrations or cloud deployment were verified.
+
+## Indian rupees
+
+Budgets, simulated payments and approval limits use INR. The demo uses illustrative round values, not exchange-rate quotations. INV-1042 is ₹45,000 and INV-1047 is ₹85,000. Source invoices retain their original amounts. Foreign amounts are converted to rupees before approval and rounded to the nearest paise. Estimated rates require administrator review. Existing installations with custom data need a reviewed migration instead of the sample reset in 002.

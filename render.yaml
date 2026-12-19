@@ -40,7 +40,7 @@ services:
       - key: EXCHANGE_API_URL
         value: "https://api.frankfurter.app"
       - key: BASE_CURRENCY
-        value: "USD"
+        value: "INR"
       - key: MAX_AGENT_ITERATIONS
         value: "15"
       - key: MAX_TOOL_CALLS_PER_RUN
@@ -48,9 +48,9 @@ services:
       - key: REVIEW_LOOP_MAX
         value: "3"
       - key: LOW_RISK_MAX
-        value: "1000"
+        value: "85000"
       - key: MEDIUM_RISK_MAX
-        value: "10000"
+        value: "850000"
       - key: CONFIDENCE_THRESHOLD
         value: "0.7"
       - key: DUPLICATE_WINDOW_DAYS

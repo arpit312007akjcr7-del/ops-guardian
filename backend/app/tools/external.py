@@ -1,4 +1,5 @@
-import asyncio, httpx, math
+import asyncio, httpx
+from decimal import Decimal
 from app.config import settings as s
 
 
@@ -16,18 +17,20 @@ async def fetch(url, headers=None):
 
 async def rate(currency):
     if currency == s.base_currency:
-        return 1, "base"
+        return Decimal(1), "base"
     data = await fetch(
         f"{s.exchange_api_url}/latest?from={currency}&to={s.base_currency}"
     )
     try:
-        n = float(data["rates"][s.base_currency])
-        if math.isfinite(n) and n > 0:
+        n = Decimal(str(data["rates"][s.base_currency]))
+        if n.is_finite() and n > 0:
             return n, "live"
     except Exception:
         pass
-    rates = {"USD": 1, "EUR": 1.08, "INR": 0.012, "GBP": 1.27}
-    return rates[currency] / rates[s.base_currency], "demo fallback"
+    rates = {"USD": 85, "EUR": 92, "GBP": 108}
+    if currency not in rates:
+        raise ValueError("No INR conversion available")
+    return Decimal(rates[currency]), "demo fallback"
 
 
 async def github(db, sha=""):

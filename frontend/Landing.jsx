@@ -1,3 +1,10 @@
+import {
+  LayoutDashboard,
+  Wallet,
+  Activity,
+  ClipboardCheck,
+  ScrollText,
+} from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
 
 export function Brand() {
@@ -22,6 +29,20 @@ export function Brand() {
 }
 
 function Sky() {
+  const [show, enable] = useState(false),
+    [playing, ready] = useState(false);
+  useEffect(() => {
+    const media = matchMedia(
+      "(min-width:900px) and (orientation:landscape) and (prefers-reduced-motion:no-preference)",
+    );
+    const sync = () => {
+      enable(media.matches);
+      ready(false);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const stars = useRef();
   useEffect(() => {
     const canvas = stars.current;
@@ -45,7 +66,19 @@ function Sky() {
     return () => window.removeEventListener("resize", draw);
   }, []);
   return (
-    <div className="sky" aria-hidden="true">
+    <div className={playing ? "sky playing" : "sky"} aria-hidden="true">
+      {show && (
+        <video
+          muted
+          loop
+          autoPlay
+          playsInline
+          disablePictureInPicture
+          onPlaying={() => ready(true)}
+          onError={() => ready(false)}
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e859f229-8ebd-43fb-a5a0-58006ba75327.mp4"
+        />
+      )}
       <canvas ref={stars} />
       <svg viewBox="0 0 1440 500" preserveAspectRatio="none">
         <defs>
@@ -83,11 +116,35 @@ function Preview() {
       </div>
       <div className="pbody">
         <aside>
-          <b>▦　Overview</b>
-          <p>◫　Finance desk</p>
-          <p>ϟ　Incident desk</p>
-          <p>✓　Approvals</p>
-          <p>☷　Audit log</p>
+          <b>
+            <LayoutDashboard
+              size={15}
+              style={{ display: "inline", marginRight: 9 }}
+            />
+            Overview
+          </b>
+          <p>
+            <Wallet size={15} style={{ display: "inline", marginRight: 9 }} />
+            Finance desk
+          </p>
+          <p>
+            <Activity size={15} style={{ display: "inline", marginRight: 9 }} />
+            Incident desk
+          </p>
+          <p>
+            <ClipboardCheck
+              size={15}
+              style={{ display: "inline", marginRight: 9 }}
+            />
+            Approvals
+          </p>
+          <p>
+            <ScrollText
+              size={15}
+              style={{ display: "inline", marginRight: 9 }}
+            />
+            Audit log
+          </p>
         </aside>
         <div className="graph">
           <div className="metrics">
@@ -195,6 +252,7 @@ export function NewUser({ create, busy }) {
 }
 
 export default function Landing({ api, enter }) {
+  const [menu, showMenu] = useState(false);
   const modal = useRef(),
     token = useRef(null);
   const [mode, set] = useState("login"),
@@ -251,7 +309,18 @@ export default function Landing({ api, enter }) {
         <a href="#home">
           <Brand />
         </a>
-        <div className="menu">
+        <button
+          className="mobile bare"
+          aria-expanded={menu}
+          aria-label="Toggle navigation"
+          onClick={() => showMenu(!menu)}
+        >
+          ☰
+        </button>
+        <div
+          className={menu ? "menu visibleMenu" : "menu"}
+          onClick={() => showMenu(false)}
+        >
           <a href="#home">Home</a>
           <a href="#preview">Dashboard</a>
           <a href="#features">Features</a>
@@ -263,9 +332,16 @@ export default function Landing({ api, enter }) {
       </header>
       <div className="hero">
         <h1>
-          <span>OpsGuardian</span> keeps
-          <br />
-          your team in control.
+          <i>
+            <b>
+              <span>OpsGuardian</span> <u>keeps</u>
+            </b>
+          </i>
+          <i>
+            <b>
+              <s>keeps </s>your team <strong>in control.</strong>
+            </b>
+          </i>
         </h1>
         <p>
           Review invoices, investigate incidents and approve risky actions
