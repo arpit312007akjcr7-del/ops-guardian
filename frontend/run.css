@@ -1,0 +1,520 @@
+.rd {
+  --face: "Plus Jakarta Sans Variable", var(--body);
+  --line: #ffffff17;
+  --soft: #aaa6bc;
+  max-width: 1250px;
+  margin: auto;
+  overflow-wrap: anywhere;
+  color: #f7f5ff;
+  font-size: 14px;
+}
+.rd h1,
+.rd h2,
+.rd b,
+.rd .rupees,
+.rd .rdTitle > a {
+  font-family: var(--face);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.rd h1 {
+  font-size: clamp(23px, 2.15vw, 33px);
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.rd h2 {
+  font-size: 18px;
+  margin: 0;
+  line-height: 1.4;
+}
+.rdTop,
+.rdTop a,
+.rdMeta,
+.rdTitle,
+.rd .state,
+.timelineHead,
+.line,
+.byline,
+.receiptHead,
+.receiptLine,
+.nextStep h2,
+.rd .primaryRun,
+.rd button,
+.danger,
+.planItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rd button,
+.rd .primaryRun {
+  font: 600 13px var(--body);
+  padding: 12px 16px;
+  justify-content: center;
+  margin: 0;
+  border-radius: 11px;
+}
+.rd button svg,
+.rd a svg,
+.rdMeta svg,
+.receiptLine svg {
+  width: 16px;
+  height: 16px;
+}
+.rdTop,
+.rdMeta,
+.byline,
+.timelineHead small,
+.receiptLine,
+.planItem small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.rdTop {
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.rdTop > a {
+  color: #c4a3ff;
+}
+.rdTop span {
+  color: #615876;
+}
+.rdTop button {
+  margin-left: auto;
+  padding: 8px;
+  color: #d8c3f7;
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.rdTitle {
+  justify-content: space-between;
+  gap: 20px;
+}
+.rdMeta {
+  margin: 11px 0 28px;
+  flex-wrap: wrap;
+}
+.rdMeta span {
+  padding-inline: 4px;
+}
+.rd .state,
+.riskTag {
+  color: var(--ink, #bba1ff);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  padding: 6px 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 50px;
+}
+.rd .state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.rd .awaiting_approval,
+.rd .MEDIUM {
+  --ink: #ffc464;
+}
+.rd .done,
+.rd .completed,
+.rd .LOW {
+  --ink: #55deb2;
+}
+.rd .HIGH,
+.rd .failed,
+.rd .rejected {
+  --ink: #ff869c;
+}
+.rdGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(285px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.sequence,
+.receipt,
+.nextStep,
+.review {
+  background: #111018;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 23px;
+  min-width: 0;
+}
+.timelineHead {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.event {
+  position: relative;
+  padding: 0 0 13px 43px;
+}
+.event:last-child {
+  padding-bottom: 0;
+}
+.event:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 34px;
+  bottom: -22px;
+  width: 1px;
+  background: #34313f;
+}
+.node,
+.receiptHead span,
+.planItem span {
+  display: grid;
+  place-items: center;
+}
+.node {
+  position: absolute;
+  left: 0;
+  top: 17px;
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  color: var(--ink, #b88dfb);
+  background: color-mix(in srgb, currentColor 12%, #111018);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.entry {
+  background: #17161f;
+  border: 1px solid #ffffff0d;
+  border-radius: 13px;
+  transition: border-color 0.2s;
+}
+.awaiting_approval .entry {
+  border-color: #e6ad4b45;
+  background: linear-gradient(110deg, #2a2119, #18161d);
+}
+.entry:hover,
+.entry[open] {
+  border-color: #a076ed72;
+}
+.entry summary {
+  list-style: none;
+  padding: 16px 18px;
+}
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+.line {
+  gap: 10px;
+}
+.line > svg {
+  flex-shrink: 0;
+  color: #bda1ff;
+}
+.line b {
+  font-size: 15px;
+  letter-spacing: -0.012em;
+}
+.riskTag {
+  margin-left: auto;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.entry .expand {
+  color: #a29bb6;
+  transition: transform 0.2s;
+}
+.entry[open] .expand {
+  transform: rotate(180deg);
+}
+.byline {
+  margin-top: 8px;
+  gap: 7px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.byline span + span:before {
+  content: "·";
+  color: #757082;
+  margin-right: 7px;
+}
+.byline span:last-child {
+  color: var(--ink, #c7bbdd);
+}
+.why {
+  color: #f5cc90;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.payload {
+  border-top: 1px solid var(--line);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #ccc5dc;
+}
+.payload h4 {
+  font-weight: 600;
+  margin-top: 14px;
+}
+.rd pre,
+.rd textarea {
+  font:
+    12px/1.65 ui-monospace,
+    monospace;
+  color: #d9cbf6;
+}
+.rd .undoRun {
+  margin-top: 8px;
+  padding: 7px;
+  background: #221a32;
+  color: #dcc0ff;
+  box-shadow: none;
+}
+.runSide {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.receipt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at right top, #7130d477, transparent 80%),
+    linear-gradient(115deg, #1d1333, #161125);
+  border-color: #b37cff42;
+}
+.receipt:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse 74% 120% at 115% -35%,
+    transparent 0 6px,
+    #dbacff30 7px,
+    transparent 8px
+  );
+  mask-image: linear-gradient(120deg, transparent 35%, black);
+}
+.receiptHead {
+  font-weight: 500;
+  font-size: 13px;
+  color: #e3d7fa;
+  margin-bottom: 20px;
+}
+.receiptHead span {
+  background: #ad7dff26;
+  color: #d0adff;
+  border: 1px solid #caadff29;
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+}
+.receiptHead svg,
+.nextStep svg,
+.danger svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.receipt .rupees {
+  font-size: clamp(29px, 2.5vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.receipt p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #c9b3ec;
+}
+.receiptLine {
+  border-top: 1px solid #dacfff21;
+  margin-top: 20px;
+  padding-top: 15px;
+  color: #c3b7d5;
+}
+.receiptLine b {
+  margin-left: auto;
+  color: white;
+}
+.nextStep h2 svg {
+  color: #bb93fc;
+}
+.nextStep p,
+.review p,
+.muted {
+  color: #bdb7d0;
+  margin: 11px 0 19px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.nextStep button,
+.nextStep .primaryRun {
+  width: 100%;
+  margin-top: 10px;
+}
+.rd .primaryRun {
+  background: linear-gradient(112deg, #9e37fb, #7036eb);
+  color: white;
+  box-shadow: 0 5px 20px #7a21ff25;
+}
+.rd .stopRun,
+.danger {
+  border: 1px solid #ff71852e;
+  color: #ff94a5;
+  background: #e6425c0b;
+  box-shadow: none;
+}
+.danger {
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.planItem {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.planItem span {
+  color: #ca99ff;
+  background: #261940;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+}
+.planItem small {
+  margin-left: auto;
+}
+.editPlan,
+.review details {
+  margin: 14px 0;
+  color: #c4a3ff;
+}
+.review {
+  margin: 0 0 16px;
+  max-width: 850px;
+}
+.review .rdTitle {
+  margin-bottom: 16px;
+  color: #ccabff;
+}
+.review .rdTitle > a {
+  font-size: 16px;
+}
+.review p b {
+  color: white;
+  font-size: 22px;
+}
+@media (max-width: 1150px) {
+  .rdGrid {
+    gap: 14px;
+  }
+  .sequence,
+  .nextStep,
+  .receipt {
+    padding: 16px;
+  }
+  .rdTitle {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .rd .state {
+    font-size: 11px;
+  }
+  .line {
+    gap: 7px;
+  }
+  .entry summary {
+    padding: 14px 12px;
+  }
+  .event {
+    padding-left: 36px;
+  }
+  .line b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 820px) {
+  .rdGrid {
+    grid-template-columns: 100%;
+  }
+  .runSide {
+    grid-row: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .rdMeta {
+    margin-bottom: 17px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 610px) {
+  .runSide {
+    grid-template-columns: 100%;
+  }
+  .receiptHead {
+    margin-bottom: 10px;
+  }
+  .receiptLine {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .nextStep p {
+    margin: 7px 0 12px;
+    font-size: 13px;
+  }
+  .nextStep h2,
+  .timelineHead h2 {
+    font-size: 16px;
+  }
+  .rdMeta {
+    gap: 5px;
+  }
+  .rdTop {
+    margin-bottom: 10px;
+  }
+  .rd h1 {
+    font-size: 22px;
+  }
+  .sequence {
+    padding: 14px 10px;
+  }
+  .timelineHead {
+    margin: 0 4px 15px;
+  }
+  .line > svg:first-child {
+    display: none;
+  }
+  .riskTag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .byline {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .byline span + span:before {
+    margin-right: 4px;
+  }
+  .rd .entry summary {
+    padding: 12px 9px;
+  }
+  .payload {
+    padding: 12px;
+  }
+  .line b {
+    font-size: 13px;
+  }
+  .review {
+    padding: 16px;
+  }
+  .rd .node {
+    top: 10px;
+  }
+}

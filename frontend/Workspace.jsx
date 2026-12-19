@@ -149,30 +149,32 @@ export function Workspace({
           </span>
         </div>
         <main>
-          <div className="heading">
-            <h1>{pages[path] || "Run #" + path.split("/").pop()}</h1>
-            {path === "/" && (
-              <div className="tools">
-                <button
-                  aria-label="Refresh dashboard"
-                  title="Refresh dashboard"
-                  disabled={busy}
-                  className="square"
-                  onClick={refresh}
-                >
-                  <RefreshCw size={17} />
-                </button>
-                <Link className="outlineBtn" to="/incident">
-                  <Activity size={17} />
-                  New incident
-                </Link>
-                <Link className="solidBtn" to="/finance">
-                  <Plus size={18} />
-                  New run
-                </Link>
-              </div>
-            )}
-          </div>
+          {!path.startsWith("/runs/") && (
+            <div className="heading">
+              <h1>{pages[path] || "Run #" + path.split("/").pop()}</h1>
+              {path === "/" && (
+                <div className="tools">
+                  <button
+                    aria-label="Refresh dashboard"
+                    title="Refresh dashboard"
+                    disabled={busy}
+                    className="square"
+                    onClick={refresh}
+                  >
+                    <RefreshCw size={17} />
+                  </button>
+                  <Link className="outlineBtn" to="/incident">
+                    <Activity size={17} />
+                    New incident
+                  </Link>
+                  <Link className="solidBtn" to="/finance">
+                    <Plus size={18} />
+                    New run
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
           {children}
         </main>
       </div>

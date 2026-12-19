@@ -1,3 +1,4 @@
+import RunDetail, { Review } from "./RunDetail";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -9,6 +10,7 @@ import {
 import axios from "axios";
 import "./style.css";
 import { Workspace, Dashboard } from "./Workspace";
+import "./run.css";
 import Landing, { NewUser } from "./Landing";
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 const pretty = (x) => JSON.stringify(x, null, 2);
@@ -281,123 +283,35 @@ function App() {
             </section>
           )}
           {run && data.steps && (
-            <>
-              {data.injection_detected && (
-                <section className="error">
-                  Untrusted instructions detected · Admin review required
-                </section>
-              )}
-              <h2>
-                {data.goal} · <b>{data.status}</b>
-              </h2>
-              <p>{data.final_summary}</p>
-              {data.status === "planning" && user.id === data.user_id && (
-                <>
-                  <h2>Approval limits · INR (₹)</h2>
-                  <p>
-                    Low up to {money(data.low_max)} · Medium up to{" "}
-                    {money(data.medium_max)}
-                  </p>
-                  <textarea value={draft} onChange={(e) => F(e.target.value)} />
-                  <button
-                    onClick={() =>
-                      task(async () => {
-                        await api.patch(path + "/plan", {
-                          actions: JSON.parse(draft),
-                        });
-                        await api.post(path + "/start");
-                        await load();
-                      })
-                    }
-                  >
-                    Save and start
-                  </button>
-                </>
-              )}
-              {["running", "awaiting_approval", "planning"].includes(
-                data.status,
-              ) ? (
-                <button className="stop" onClick={() => post(path + "/stop")}>
-                  ■ STOP
-                </button>
-              ) : (
-                <button onClick={() => post(path + "/rerun")}>
-                  Plan again
-                </button>
-              )}
-              {data.status === "awaiting_approval" &&
-                user.role !== "requester" && (
-                  <Link className="link" to="/approvals/pending">
-                    Review queue
-                  </Link>
-                )}
-              {data.steps.map((s) => (
-                <article key={s.id}>
-                  <small>
-                    {s.agent_name} · {s.duration_ms} ms · {s.status}
-                  </small>
-                  <p>
-                    <b>{s.tool_name}</b> ·{" "}
-                    <b className={s.risk_level}>{s.risk_level}</b>
-                  </p>
-                  {JSON.parse(s.risk_reasons_json).join(" · ")}
-                  <Amounts raw={s.tool_output_json} />
-                  <details>
-                    <summary>Input and result</summary>
-                    <pre>{pretty(JSON.parse(s.tool_input_json))}</pre>
-                    <pre>{pretty(JSON.parse(s.tool_output_json))}</pre>
-                  </details>
-                  {s.status === "done" &&
-                    ([
-                      "schedule_payment",
-                      "rollback_deployment",
-                      "update_vendor_bank_details",
-                    ].includes(s.tool_name) ? (
-                      <button onClick={() => post("/steps/" + s.id + "/undo")}>
-                        Request undo
-                      </button>
-                    ) : (
-                      <small>Cannot be undone</small>
-                    ))}
-                </article>
-              ))}
-            </>
+            <RunDetail
+              {...{ data, user, post, draft, F, Amounts, money, busy }}
+              refresh={() => task(load)}
+              start={() =>
+                task(async () => {
+                  await api.patch(path + "/plan", {
+                    actions: JSON.parse(draft),
+                  });
+                  await api.post(path + "/start");
+                  await load();
+                })
+              }
+            />
           )}
           {path === "/approvals/pending" &&
             Array.isArray(data) &&
             data.map((x) => (
-              <article key={x.id}>
-                <Link to={"/runs/" + x.run_id}>
-                  #{x.run_id} · {x.goal}
-                </Link>
-                <p>{x.risk_reasons_json}</p>
-                <Amounts raw={x.tool_output_json} />
-                <pre>{x.tool_input_json}</pre>
-                <form
-                  onSubmit={form(async (v) => {
-                    await api.post("/approvals/" + x.id + "/decide", {
-                      ...v,
-                      edit: v.decision === "edit" ? JSON.parse(v.edit) : null,
-                    });
-                    await load();
-                  })}
-                >
-                  <textarea
-                    name="edit"
-                    defaultValue={pretty(JSON.parse(x.tool_input_json))}
-                  />
-                  <select name="decision">
-                    <option>approve</option>
-                    <option>edit</option>
-                    <option>reject</option>
-                  </select>
-                  <input
-                    name="comment"
-                    placeholder="Reason (required to reject)"
-                  />
-                  <button>Submit decision</button>
-                </form>
-              </article>
+              <Review
+                key={x.id}
+                x={x}
+                Amounts={Amounts}
+                form={form(async (v) => {
+                  await api.post("/approvals/" + x.id + "/decide", {
+                    ...v,
+                    edit: v.decision === "edit" ? JSON.parse(v.edit) : null,
+                  });
+                  await load();
+                })}
+              />
             ))}
           {path === "/policy" && (
             <section>
